@@ -380,6 +380,131 @@ body {
     line-height: 1.6;
 }
 
+/* Testimonials Section Styling */
+
+.session-block {
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.session-header {
+    margin-bottom: 30px;
+    border-left: 4px solid #0066cc; /* Brand color accent */
+    padding-left: 20px;
+}
+
+.session-label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #0066cc;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.session-title {
+    font-size: 1.75rem;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.testimonials-page {
+    position: relative;
+    padding: 80px 20px;
+    background-color: rgb(226, 229, 214); /* Matches your body color */
+    overflow: hidden;
+    min-height: 800px;
+}
+
+/* Wavy Background Decoration */
+.wave-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(135, 206, 250, 0.4) 100%);
+    clip-path: polygon(0% 50%, 20% 40%, 45% 60%, 70% 40%, 100% 50%, 100% 100%, 0% 100%);
+    z-index: 1;
+}
+
+.testimonials-container {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+.testimonials-main-title {
+    text-align: center;
+    color: #334155;
+    margin-bottom: 50px;
+    font-size: 2.2rem;
+    font-weight: 600;
+}
+
+/* Grid Layout */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+/* Individual Card Styling */
+.testimonial-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Avatar Circle */
+.avatar {
+    width: 45px;
+    height: 45px;
+    background: #f0f2f5;
+    border-radius: 50%;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.author-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.author-role {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+.card-body {
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.7;
+}
+
 /* Content Sections */
 .content-section {
     padding: 80px 0;
@@ -1113,13 +1238,44 @@ body {
                     <h2 class="section-subtitle">Completed Training Programs</h2>
 
                     <div class="program-category" style="margin-top: 20px;">
+                        <h3 class="category-title">Digital Transformation and AI in Banking - Sanima Bank Limited</h3>
+                        <div class="category-list">
+                            Dee Corporate Consulting & Training (DCT Bangkok) successfully designed and delivered a 3-day exclusive in-house program on Digital Transformation and AI in Banking for Sanima Bank Limited in Kathmandu, Nepal.
+
+                        This program was developed specifically for banking professionals, with a strong focus on bridging the gap between strategy and execution in an increasingly digital and AI-driven environment.
+
+                        The training covered key areas including digital transformation foundations, digital mindset and leadership, data-driven decision making, AI applications in banking, and cybersecurity and digital risk. The sessions were highly interactive, combining practical frameworks, real-world case discussions, and contextual insights tailored to the Nepalese banking landscape.
+
+                        Participants engaged in structured discussions, exercises, and reflections, enabling them to connect concepts directly to their day-to-day roles and organizational priorities.
+
+                        The program was marked by strong participation, open dialogue, and a clear commitment to applying the learnings within the organization.
+
+                        This engagement reflects DCT Bangkok&apos;s continued focus on delivering practical, context-driven training programs that translate strategy into measurable impact across financial institutions in South and Southeast Asia.
+                        </div>
+                    </div>
+
+                     <h3 class="category-title">Photos</h3>
+                        <div class="content-container">
+                            <div class="image-grid">
+                                <img src="./assets/Digital_banking_sanima/IMG_9423 2.JPEG" alt="Photo 1">
+                                <img src="./assets/Digital_banking_sanima/IMG_9425.jpeg" alt="Photo 2">
+                                <img src="./assets/Digital_banking_sanima/IMG_9492 2.jpeg" alt="Photo 3">
+                                <img src="./assets/Digital_banking_sanima/IMG_9492.jpeg" alt="Photo 4">
+                                <img src="./assets/Digital_banking_sanima/IMG_9497.jpeg" alt="Photo 5">
+                                <img src="./assets/Digital_banking_sanima/IMG_9532.jpeg" alt="Photo 6">
+                                <img src="./assets/Digital_banking_sanima/IMG_9542 2.jpeg" alt="Photo 7">
+                                <img src="./assets/Digital_banking_sanima/IMG_9644 2.jpeg" alt="Photo 8">
+                            </div>
+                        </div>
+
+                    <div class="program-category" style="margin-top: 20px;">
                         <h3 class="category-title">Digital Transformation in Banking II</h3>
                         <div class="category-list">
                             The second cohort of the Digital Transformation in Banking program was successfully completed in Bangkok, Thailand, bringing together banking professionals from seven leading banks in Nepal. The program provided a dynamic platform for strategic discussions and practical learning on the evolving landscape of digital banking.
 
                             Participants explored key themes including digital transformation strategy, innovation in financial services, emerging technologies, and future ready banking models under the guidance of an experienced INSEAD certified digital banking expert.
 
-                            The program also included a visit to the Bank of Thailand Learning Center, offering participants valuable exposure to Thailand’s financial ecosystem, central banking practices, and regional innovation in the banking sector.
+                            The program also included a visit to the Bank of Thailand Learning Center, offering participants valuable exposure to Thailand&apos;s financial ecosystem, central banking practices, and regional innovation in the banking sector.
 
                             The training concluded with insightful discussions and strong engagement among participants, further strengthening collaboration and knowledge exchange among banking leaders in the region.
                         </div>
@@ -1379,7 +1535,7 @@ body {
         </section>
     </div> -->
 
-    <!-- Testimonials -->
+    <!-- Testimonials
     <div id="testimonials" class="page">
         <section class="content-section">
             <div class="content-container">
@@ -1423,6 +1579,157 @@ body {
 
 
             </div>
+        </section>
+    </div> -->
+
+    <!-- Testimonials -->
+    <div id="testimonials" class="page">
+        <div class="wave-bg"></div>
+        
+        <section class="testimonials-container">
+            <h1 class="testimonials-main-title">What Teams Think of DCT</h1>
+            
+            <!-- SESSION START: Digital Transformation in Banking -->
+            <div class="session-block">
+                <div class="session-header">
+                    <span class="session-label">Training Session</span>
+                    <h2 class="session-title">Digital Transformation in Banking</h2>
+                </div>
+
+                <div class="testimonials-grid">
+                    
+                    <!-- Card 1 -->
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">TP</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Tuj Jung Pande</h4>
+                                <p class="author-role">Senior Manager, NIMB Limited</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            Tul Jung Pandey shared that the training program was fruitful. His feedback reflects a positive learning experience and indicates satisfaction with how the program was conducted.
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">BM</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Bimal Mahat</h4>
+                                <p class="author-role">Manager, Siddhartha Bank Limited</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            Bimal Mahat described the training program as excellent overall. His feedback reflects a strong and positive experience with both the training and its organization.
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">SP</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Sanjiv Poudel</h4>
+                                <p class="author-role">CFO, Muktinath Bikas Bank</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            Sanjiv Poudel provided positive feedback on the program, indicating a good overall experience. His response reflects satisfaction with the training and DCT's execution.
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">KR</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Kamlesh Ratna Konajo</h4>
+                                <p class="author-role">Senior Manager, Prime Commercial Bank</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            Kamlesh Ratna Konajo described the training as a good experience. His feedback reflects overall satisfaction with the program and DCT's management.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- SESSION END -->
+
+            <div class="session-block">
+                <div class="session-header">
+                    <span class="session-label">Training Session</span>
+                    <h2 class="session-title">Digital Transformation in Banking II</h2>
+                </div>
+
+                <div class="testimonials-grid">
+                    
+                    <!-- Card 1 -->
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">PB</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Prem Bahadur Basnet</h4>
+                                <p class="author-role">Global IME Bank</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            Exciting and highly relevant training with strong real-world banking insights.
+AI and Open Banking stood out, with excellent delivery and overall experience by DCT.
+
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">PN</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Pawan Niroula</h4>
+                                <p class="author-role">Global IME Bank</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            Enriching and insightful program with strong takeaways on AI, open banking, and digital transformation.
+                            Well-aligned, professionally delivered by DCT, and highly recommendable.
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">AS</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Ashish Shrestha</h4>
+                                <p class="author-role">Nepal Investment Mega Bank</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            Informative and practical training with strong real-world application.
+                            AI session stood out, with engaging delivery and excellent experience by DCT.
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">PT</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Paras Mani Thapaliya</h4>
+                                <p class="author-role">Mahalaxmi Bikas Bank</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                        Excellent program with relevant content and valuable learning.
+                        Engaging sessions, great experience, and highly recommended DCT for future programs.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
         </section>
     </div>
 
