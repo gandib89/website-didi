@@ -624,6 +624,46 @@ body {
     line-height: 1.6;
 }
 
+/* Program Sub-Tabs */
+.program-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.program-tab-btn {
+    padding: 12px 28px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: -2px;
+    transition: all 0.3s;
+}
+
+.program-tab-btn:hover {
+    color: #0066cc;
+    background: #f0f4ff;
+}
+
+.program-tab-btn.active {
+    color: #0066cc;
+    border-bottom-color: #0066cc;
+    font-weight: 600;
+}
+
+.program-tab-content {
+    display: none;
+}
+
+.program-tab-content.active {
+    display: block;
+}
+
 /* Programs Grid */
 .programs-grid {
     display: grid;
@@ -1234,8 +1274,15 @@ body {
             <div class="content-container">
                 <h1 class="section-title">Our Programs</h1>
 
-                <div class="content-section alt" style="margin-top: 60px; padding: 40px; background: #f8f9fa; border-radius: 12px;">
-                    <h2 class="section-subtitle">Completed Training Programs</h2>
+                <!-- Sub-tab buttons -->
+                <div class="program-tabs">
+                    <button class="program-tab-btn active" onclick="showProgramTab('completed', this)">Completed Training Programs</button>
+                    <button class="program-tab-btn" onclick="showProgramTab('upcoming', this)">Upcoming Training Programs</button>
+                </div>
+
+                <!-- Completed Training Programs Tab -->
+                <div id="program-tab-completed" class="program-tab-content active">
+                <div class="content-section alt" style="padding: 40px; background: #f8f9fa; border-radius: 12px;">
 
                     <div class="program-category" style="margin-top: 20px;">
                         <h3 class="category-title">Digital Mindset in Corporate Functions.</h3>
@@ -1249,7 +1296,6 @@ body {
                             The training was structured across five core modules, covering digital mindset foundations, emerging digital trends, agile and innovative thinking, leading change within organizations, and translating mindset shifts into practical action. Through case based discussions, group exercises, and reflection driven activities, participants developed actionable frameworks to support digital initiatives and drive organizational impact.<br><br>
 
                             This program reflects DCT&apos;s continued commitment to delivering practical, execution focused learning experiences that enable professionals to move beyond traditional support roles and become active contributors to transformation within their organizations.<br><br>
-
 
                             DCT Bangkok extends its sincere appreciation to all participating organizations for their trust and engagement, and looks forward to continuing to support capability building initiatives across Nepal and the wider region.<br>
                         </div>
@@ -1327,16 +1373,15 @@ body {
                             </div>
                         </div>
 
-
                     <div class="program-category" style="margin-top: 20px;">
                         <h3 class="category-title">Digital Transformation in Banking</h3>
                         <div class="category-list">
-                            The Digital Transformation in Banking program was successfully completed in Bangkok and delivered a highly fruitful learning experience for all participants. Bankers from leading banks in Nepal actively took part in the four-day 
-                            training, gaining practical insights into digital banking strategies, emerging technologies, and future-ready business models under the guidance of an experienced INSEAD-certified digital banking expert. The program also included 
+                            The Digital Transformation in Banking program was successfully completed in Bangkok and delivered a highly fruitful learning experience for all participants. Bankers from leading banks in Nepal actively took part in the four-day
+                            training, gaining practical insights into digital banking strategies, emerging technologies, and future-ready business models under the guidance of an experienced INSEAD-certified digital banking expert. The program also included
                             an educational visit to the Bank of Thailand Learning Center, offering participants valuable exposure to regional central banking practices, financial innovation, and regulatory perspectives.
                         </div>
                     </div>
-                    
+
                     <h3 class="category-title">Photos</h3>
                         <div class="content-container">
                             <div class="image-grid">
@@ -1351,52 +1396,58 @@ body {
                         </div>
 
                 </div>
+                </div>
 
-                <div class="content-section alt" style="margin-top: 60px; padding: 40px; background: #f8f9fa; border-radius: 12px;">
-                    <h2 class="section-subtitle">Upcoming Trainings</h2>
+                <!-- Upcoming Training Programs Tab -->
+                <div id="program-tab-upcoming" class="program-tab-content">
+                <div class="content-section alt" style="padding: 40px; background: #f8f9fa; border-radius: 12px;">
 
-                    <div class="program-category">
-                        <a href="https://drive.google.com/file/d/1PnYsxHbGOqEP-GQ9AfM8Qa0JQM6Aj8l5/view?usp=drive_link" target="_blank"><h3 class="category-title"> Critical Thinking and AI in Decision Making</h3></a>
-                        <!-- <div class="category-list">
-                            A strategic training program designed for insurance professionals to understand catastrophe risks and innovative risk-sharing solutions.
-                        </div> -->
-                    </div>
-
-                     <div class="program-category">
-                        <a href="https://drive.google.com/file/d/1uaxG3yl8B7YcfTH2ACx8vGA6gTX8iAHa/view?usp=drive_link" target="_blank"><h3 class="category-title">Digital Transformation 2 - From Strategy to Execution</h3></a>
-                        <!-- <div class="category-list">
-                            A strategic training program designed for insurance professionals to understand catastrophe risks and innovative risk-sharing solutions.
-                        </div> -->
-                    </div>
-
-                    <div class="program-category">
-                        <h3 class="category-title">Innovative Products in Managing Catastrophe Risk</h3>
+                    <div class="program-category" style="margin-top: 20px;">
+                        <h3 class="category-title">AI &amp; Digital Transformation</h3>
                         <div class="category-list">
-                            A strategic training program designed for insurance professionals to understand catastrophe risks and innovative risk-sharing solutions.
+                            &bull; AI in HR for Banking Leaders<br>
+                            &bull; Artificial Intelligence in Banking<br>
+                            &bull; Critical Thinking and AI in Decision Making<br>
+                            &bull; Digital Transformation and AI in Banking<br>
+                            &bull; Digital Transformation and AI &ndash; Insotech
                         </div>
                     </div>
 
-                     <div class="program-category">
-                        <h3 class="category-title">Agile Leadership for the Digital Future</h3>
+                    <div class="program-category" style="margin-top: 24px;">
+                        <h3 class="category-title">Cybersecurity &amp; Resilience</h3>
                         <div class="category-list">
-                            A leadership program focused on agile, people-centric leadership in digital environments.
+                            &bull; Managing Cybersecurity and Cyber Resilience in Banking<br>
+                            &bull; Innovative Products in Managing Catastrophe Risk
                         </div>
                     </div>
 
-                     <div class="program-category">
-                        <h3 class="category-title">Early-Stage Financing Training - Start-Up Funding</h3>
+                    <div class="program-category" style="margin-top: 24px;">
+                        <h3 class="category-title">Leadership &amp; Management</h3>
                         <div class="category-list">
-                            A hands-on program covering funding instruments, valuation, deal structuring, and investor negotiations.
+                            &bull; Agile Leadership for the Digital Future<br>
+                            &bull; Leadership through Strategic Engagement<br>
+                            &bull; Effective Communication
                         </div>
                     </div>
 
-                     <div class="program-category">
-                        <h3 class="category-title">Effective Communication &amp; Relationship Building for Banking, Finance, and Insurance Professionals</h3>
+                    <div class="program-category" style="margin-top: 24px;">
+                        <h3 class="category-title">Corporate Functions &amp; Future Skills</h3>
                         <div class="category-list">
-                            A practical program to strengthen communication, collaboration, and stakeholder relationships.
+                            &bull; Building a Digital Mindset in Finance<br>
+                            &bull; Building a Digital Mindset in HR<br>
+                            &bull; Operational Excellence Through Behaviour &amp; Mindset
                         </div>
                     </div>
 
+                    <div class="program-category" style="margin-top: 24px;">
+                        <h3 class="category-title">Specialized Industry Programs</h3>
+                        <div class="category-list">
+                            &bull; Early-Stage Financing Training<br>
+                            &bull; Project Financier Training Program
+                        </div>
+                    </div>
+
+                </div>
                 </div>
                 
                 <div class="programs-grid">
@@ -1959,6 +2010,14 @@ AI and Open Banking stood out, with excellent delivery and overall experience by
     
 </body>
 <script>
+
+        // Program sub-tab switching
+        function showProgramTab(tabId, btn) {
+            document.querySelectorAll('.program-tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.program-tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('program-tab-' + tabId).classList.add('active');
+            btn.classList.add('active');
+        }
 
         // Toggle menu bar
         function toggleMobileMenu() {
