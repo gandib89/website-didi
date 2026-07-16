@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/x-icon" href="./assets/favcon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dee Corporate Consulting and Training - Global Training Experience with Thailand Delivery</title>
+    <title>Dee Corporate Consulting and Training - Bangkok | Global Training Experience with Thailand Delivery</title>
     <style>
 
 * {
@@ -229,10 +229,124 @@ body {
     object-position: center;
 }
 
-/* Partners Section Styles */
+/* Trusted Institutions + Highlights side-by-side wrapper */
+.home-highlights-row {
+    padding: 80px 0;
+}
+
+.home-highlights-row-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+/* Trusted Institutions (left column) */
+.trusted-section {
+    background: white;
+    border-radius: 12px;
+    padding: 40px 32px;
+}
+
+.trusted-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.trusted-category {
+    margin-bottom: 28px;
+}
+
+.trusted-category-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0066cc;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 6px;
+}
+
+.trusted-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.trusted-logo-item {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    width: 110px;
+    transition: all 0.3s;
+}
+
+.trusted-logo-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.trusted-logo-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: grayscale(30%);
+    transition: filter 0.3s;
+}
+
+.trusted-logo-item:hover img {
+    filter: grayscale(0%);
+}
+
+/* Key Highlights (right column) — override the standalone section */
+.highlights-inline {
+    background: transparent;
+}
+
+.highlights-inline .highlights-grid {
+    margin-top: 0;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.highlights-inline .highlight-card {
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+}
+
+.highlights-inline .highlight-icon {
+    margin: 0;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+    border-radius: 10px;
+}
+
+.highlights-inline .highlight-title {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+/* Partners Section Styles (now used on Partnerships page) */
 .partners {
     padding: 80px 0;
-    background: white; /* Contrast against the light-gray highlights section */
+    background: white;
 }
 
 .partners-container {
@@ -256,7 +370,7 @@ body {
 }
 
 .partner-card {
-    text-decoration: none; /* Removes underline from link */
+    text-decoration: none;
     background: #f8f9fa;
     padding: 40px 32px;
     border-radius: 12px;
@@ -273,7 +387,7 @@ body {
 }
 
 .partner-logo-box {
-    height: 80px; /* Uniform height for all logo containers */
+    height: 80px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -284,7 +398,7 @@ body {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    filter: grayscale(20%); /* Optional: softens logos to match design */
+    filter: grayscale(20%);
     transition: filter 0.3s;
 }
 
@@ -308,10 +422,27 @@ body {
     line-height: 1.4;
 }
 
-/* Ensure mobile responsiveness */
+.partner-description {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
 @media (max-width: 768px) {
+    .home-highlights-row-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
     .partners-grid {
         grid-template-columns: 1fr;
+    }
+    .trusted-logos {
+        gap: 8px;
+    }
+    .trusted-logo-item {
+        width: 90px;
+        height: 44px;
     }
 }
 
@@ -1098,7 +1229,7 @@ body {
     <!-- Header -->
     <header class="header">
         <div class="nav-container">
-            <div class="logo">Dee Corporate Consulting and Training Bangkok</div>
+            <div class="logo">Dee Corporate Consulting and Training - Bangkok</div>
             <nav>
                 <!-- Add this button -->
                 <div class="menu-toggle" id="mobile-menu" onclick="toggleMobileMenu()">
@@ -1112,6 +1243,7 @@ body {
                     <li><a href="#" onclick="showPage('programs')" class="nav-link">Programs</a></li>
                     <!-- <li><a href="#" onclick="showPage('resource')" class="nav-link">Resource Pool</a></li> -->
                     <li><a href="#" onclick="showPage('testimonials')" class="nav-link">Testimonials</a></li>
+                    <li><a href="#" onclick="showPage('partnerships')" class="nav-link">Partnerships</a></li>
                     <li><a href="#" onclick="showPage('tours')" class="nav-link">Tours & Experience</a></li>
                     <li><a href="#" onclick="showPage('contact')" class="nav-link">Contact Us</a></li>
                     <li><a href="#" onclick="showPage('blogs')" class="nav-link">Blogs</a></li>
@@ -1134,69 +1266,81 @@ body {
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="./assets/image 1.png" alt="HomePage Photo">
+                    <img src="./assets/hero_new.jpeg" alt="DCT Bangkok Training">
 
                     <!-- <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='500' viewBox='0 0 600 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23374151'/%3E%3Cstop offset='100%25' style='stop-color:%23111827'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='500' fill='url(%23bg)'/%3E%3Cg transform='translate(100,80)'%3E%3Crect x='0' y='200' width='400' height='120' rx='8' fill='%23374151'/%3E%3Ccircle cx='100' cy='140' r='40' fill='%23D1D5DB'/%3E%3Crect x='180' y='100' width='180' height='80' rx='8' fill='%236B7280'/%3E%3Crect x='50' y='340' width='200' height='20' rx='4' fill='%234B5563'/%3E%3Crect x='280' y='340' width='120' height='20' rx='4' fill='%230066cc'/%3E%3Ctext x='200' y='400' fill='%23D1D5DB' text-anchor='middle' font-size='14'%3EThailand Training Hub%3C/text%3E%3C/g%3E%3C/svg%3E" alt="Thailand Training Experience"> -->
                 </div>
             </div>
         </section>
 
-        <!-- Key Highlights -->
-        <section class="highlights">
-            <div class="highlights-container">
-                <h2 class="highlights-title">Key Highlights</h2>
-                <div class="highlights-grid">
-                    <div class="highlight-card">
-                        <div class="highlight-icon">🎯</div>
-                        <h3 class="highlight-title">Tailor-Made & On-Demand</h3>
-                        <p class="highlight-description">Every program is designed around your unique goals, challenges, and growth trajectory.</p>
+        <!-- Key Highlights + Trusted by Leading Financial Institutions (side by side) -->
+        <section class="home-highlights-row">
+            <div class="home-highlights-row-container">
+
+                <!-- LEFT: Trusted by Leading Financial Institutions -->
+                <div class="trusted-section">
+                    <h2 class="trusted-title">Trusted by Leading Financial Institutions</h2>
+
+                    <div class="trusted-category">
+                        <div class="trusted-category-title">Commercial Banks</div>
+                        <div class="trusted-logos">
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/citizens_bank.jpeg" alt="Citizens Bank"></div>
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/nimb.png" alt="NIMB"></div>
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/sanima.png" alt="Sanima Bank"></div>
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/global_ime.webp" alt="Global IME Bank"></div>
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/kumari.jpeg" alt="Kumari Bank"></div>
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/machhapuchchhre.jpg" alt="Machhapuchchhre Bank"></div>
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/siddhartha.jpg" alt="Siddhartha Bank"></div>
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/prime_commercial.png" alt="Prime Commercial Bank"></div>
+                        </div>
                     </div>
-                    <div class="highlight-card">
-                        <div class="highlight-icon">🌏</div>
-                        <h3 class="highlight-title">Global Perspective Meets Local Immersion</h3>
-                        <p class="highlight-description">Elevate your team's mindset through international-standard training delivered in one of Asia's most vibrant business and cultural hubs.</p>
+
+                    <div class="trusted-category">
+                        <div class="trusted-category-title">Development Banks</div>
+                        <div class="trusted-logos">
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/shine_resunga.jpeg" alt="Shine Resunga Development Bank"></div>
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/mahalaxmi.jpeg" alt="Mahalaxmi Bikas Bank"></div>
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/shangrila.jpeg" alt="Shangri-la Development Bank"></div>
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/muktinath.jpeg" alt="Muktinath Bikas Bank"></div>
+                        </div>
                     </div>
-                    <div class="highlight-card">
-                        <div class="highlight-icon">👨‍💼</div>
-                        <h3 class="highlight-title">Expert Trainers. Real World Experience</h3>
-                        <p class="highlight-description">Learn from seasoned professionals with real-world experience—supported by modern infrastructure that inspires performance.</p>
+
+                    <div class="trusted-category">
+                        <div class="trusted-category-title">Insurance Organizations</div>
+                        <div class="trusted-logos">
+                            <div class="trusted-logo-item"><img src="./assets/trusted_logos/neco.jpg" alt="Neco Insurance"></div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- Partners Section -->
-        <section class="partners">
-            <div class="partners-container">
-                <h2 class="partners-title">Partners</h2>
-                <div class="partners-grid">
-                    <!-- Legal Partner -->
-                    <a href="https://samriddhilaw.com/" target="_blank" class="partner-card">
-                        <div class="partner-logo-box">
-                            <img src="./assets/samriddhi-logo.png" alt="Samriddhi Law P. Ltd.">
+                <!-- RIGHT: Key Highlights -->
+                <div class="highlights-inline">
+                    <h2 class="highlights-title">Key Highlights</h2>
+                    <div class="highlights-grid">
+                        <div class="highlight-card">
+                            <div class="highlight-icon">🎯</div>
+                            <div>
+                                <h3 class="highlight-title">Tailor-Made & On-Demand</h3>
+                                <p class="highlight-description">Every program is designed around your unique goals, challenges, and growth trajectory.</p>
+                            </div>
                         </div>
-                        <h3 class="partner-role">Legal Partner (Nepal)</h3>
-                        <p class="partner-name">Samriddhi Law P. Ltd.</p>
-                    </a>
-
-                    <!-- Travel Partner -->
-                    <a href="https://www.sealinksholiday.com/" target="_blank" class="partner-card">
-                        <div class="partner-logo-box">
-                            <img src="./assets/sealinks-logo.png" alt="Sealinks Holidays">
+                        <div class="highlight-card">
+                            <div class="highlight-icon">🌏</div>
+                            <div>
+                                <h3 class="highlight-title">Global Perspective Meets Local Immersion</h3>
+                                <p class="highlight-description">Elevate your team's mindset through international-standard training delivered in one of Asia's most vibrant business and cultural hubs.</p>
+                            </div>
                         </div>
-                        <h3 class="partner-role">Travel Partner (Nepal)</h3>
-                        <p class="partner-name">Sealinks Holidays</p>
-                    </a>
-
-                    <!-- Information Security Partner -->
-                    <a href="https://hacktechmena.com/" target="_blank" class="partner-card">
-                        <div class="partner-logo-box">
-                            <img src="./assets/hacktech-logo.png" alt="Hack Tech">
+                        <div class="highlight-card">
+                            <div class="highlight-icon">👨‍💼</div>
+                            <div>
+                                <h3 class="highlight-title">Expert Trainers. Real World Experience</h3>
+                                <p class="highlight-description">Learn from seasoned professionals with real-world experience—supported by modern infrastructure that inspires performance.</p>
+                            </div>
                         </div>
-                        <h3 class="partner-role">Information Security Partner (Bahrain)</h3>
-                        <p class="partner-name">Hack Tech</p>
-                    </a>
+                    </div>
                 </div>
+
             </div>
         </section>
     </div>
@@ -1450,81 +1594,6 @@ body {
                 </div>
                 </div>
                 
-                <div class="programs-grid">
-                    <div class="program-section">
-                        <h2 class="program-title">Consulting Topics</h2>
-                        
-                        <div class="program-category">
-                            <h3 class="category-title">Technology Advisory</h3>
-                            <div class="category-list">
-                                • SAP ERP Strategy & Integration<br>
-                                • SAP Implementation<br>
-                                • AI and Cybersecurity
-                            </div>
-                        </div>
-
-                        <div class="program-category">
-                            <h3 class="category-title">Others</h3>
-                            <div class="category-list">
-                                • Safety, Crisis and Business Continuity Management<br>
-                                • Quality and Process Improvement<br>
-                                • Project Non-Conformity Management<br>
-                                • Business Startup in Thailand (end to end)
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="program-section">
-                        <h2 class="program-title">Training and Workshop Topics</h2>
-                        
-                        <div class="program-category">
-                            <h3 class="category-title">Banking, Finance and Insurance</h3>
-                            <div class="category-list">
-                                • Compliance and Legal Management<br>
-                                • Customer Relationship Management (CRM)
-                            </div>
-                        </div>
-
-                        <div class="program-category">
-                            <h3 class="category-title">Leadership & General Management</h3>
-                            <div class="category-list">
-                                • Corporate Strategy and Paradigm Shift<br>
-                                • Change Management<br>
-                                • People Management
-                            </div>
-                        </div>
-
-                        <div class="program-category">
-                            <h3 class="category-title">Soft Skills</h3>
-                            <div class="category-list">
-                                • Communication & Teamwork<br>
-                                • Effective Presentation Skill<br>
-                                • Professional English Language
-                            </div>
-                        </div>
-
-                        <div class="program-category">
-                            <h3 class="category-title">Project Management</h3>
-                            <div class="category-list">
-                                • General Project Management<br>
-                                • Project Financial Management<br>
-                                • Project Non Conformity Management
-                            </div>
-                        </div>
-
-                        <div class="program-category">
-                            <h3 class="category-title">Others</h3>
-                            <div class="category-list">
-                                • Quality and Process Management<br>
-                                • AI and Cybersecurity<br>
-                                • Environmental Protection and Climate Change<br>
-                                • ERP and Procurement Management<br>
-                                • Safety, Crisis and Business Continuity Management
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="content-section alt" style="margin-top: 60px; padding: 40px; background: #f8f9fa; border-radius: 12px;">
                     <h2 class="section-subtitle">Delivery Format</h2>
                     <p class="section-content">On-site in Thailand, with the option to include curated short tours for cultural immersion, global exposure, and enhanced team bonding.</p>
@@ -1667,7 +1736,7 @@ body {
         <div class="wave-bg"></div>
         
         <section class="testimonials-container">
-            <h1 class="testimonials-main-title">What Teams Think of DCT</h1>
+            <h1 class="testimonials-main-title">Hear From Our Clients</h1>
             
             <!-- SESSION START: Digital Transformation in Banking -->
             <div class="session-block">
@@ -1810,9 +1879,187 @@ AI and Open Banking stood out, with excellent delivery and overall experience by
                 </div>
             </div>
 
+            <!-- SESSION: Building a Digital Mindset in Corporate Functions -->
+            <div class="session-block">
+                <div class="session-header">
+                    <span class="session-label">Training Session</span>
+                    <h2 class="session-title">Building a Digital Mindset in Corporate Functions</h2>
+                </div>
+
+                <div class="testimonials-grid">
+
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">GA</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Govinda Aryal</h4>
+                                <p class="author-role">Officer, Machhapuchchhre Bank Limited</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            "The programme was truly excellent and gave me a more profound understanding of digital thinking. The most valuable insights for me were value creation, building a customer-centric organization, and understanding how to navigate confusion and distractions. The Agile Framework is something I intend to implement in my work."
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">RL</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Ronisha Luitel</h4>
+                                <p class="author-role">&nbsp;</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            "It was an excellent and highly motivating programme. It encouraged me to leave behind traditional ways of working and embrace technology to work more systematically and efficiently. It also built my confidence and changed the way I view organizational transformation."
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">PS</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Pancha Laxmi Shrestha</h4>
+                                <p class="author-role">Senior Officer, Global IME Bank Ltd.</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            "This was a very fruitful programme on a highly relevant topic. It gave me insight into identifying the need for digitalization in my work area. I am most likely to implement Design Thinking because it covers everything from identifying the need for digitalization to testing and implementation."
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">DM</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Dipak Kumar Mandal</h4>
+                                <p class="author-role">Officer, Nepal Investment Mega Bank Ltd.</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            "The programme reinforced the importance of innovation and experimenting with new ideas in corporate functions. It helped me realize that many manual processes in Credit Administration can be transformed digitally, and I will recommend implementing digital solutions within my department."
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">GR</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Gaurav Rijal</h4>
+                                <p class="author-role">Supervisor, Kumari Bank Limited</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            "The session was top-notch and highly motivating. It built my confidence, changed the way I work by encouraging the adoption of technology, and showed me how to create value through my work. The trainer highly motivated us to leave behind traditional ways of working and embrace modern technology."
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">LB</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Luniva Bhuju</h4>
+                                <p class="author-role">Officer, Global IME Bank</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            "This programme was an eye-opener. It helped me understand that a digital mindset is far beyond using technology—it is about value creation through systems thinking and agile methodology. I will adopt a growth mindset, use agile methodology to enhance my capabilities, and treat failures as opportunities to learn."
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">JP</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Jona Pokhrel</h4>
+                                <p class="author-role">Supervisor, Kumari Bank Ltd.</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            "The training was very interactive and full of practical examples. It made me realize that we should start thinking about how to simplify our daily work by transforming manual processes into digital functions. It also reinforced the importance of continuously updating our digital knowledge to stay relevant."
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="card-header">
+                            <div class="avatar">TK</div>
+                            <div class="author-info">
+                                <h4 class="author-name">Tika Ram Khadka</h4>
+                                <p class="author-role">&nbsp;</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            "A digital mindset is fundamentally about using data and technology to reduce friction for the customer and deliver value. This programme demonstrated that digital transformation is a mindset rather than a toolset, helping shift traditional thinking toward digital thinking backed by agility, experimentation, and customer-centric value delivery."
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
         </section>
     </div>
 
+
+    <!-- Partnerships Page -->
+    <div id="partnerships" class="page">
+        <section class="content-section">
+            <div class="content-container">
+                <h1 class="section-title">Our Partners</h1>
+                <div class="partners-grid" style="margin-top: 60px;">
+
+                    <!-- GNC -->
+                    <div class="partner-card" style="cursor: default;">
+                        <div class="partner-logo-box">
+                            <img src="./assets/partner_logos/gnc.png" alt="Global Nexus Consulting">
+                        </div>
+                        <h3 class="partner-role">Strategic Consulting Partner (Thailand)</h3>
+                        <p class="partner-name">Global Nexus Consulting</p>
+                        <p class="partner-description">Global Nexus Consulting (GNC) is a Bangkok-based strategic consulting firm helping SMEs achieve sustainable growth through operational excellence, market entry, business strategy, and organizational development. Together, GNC and DCT Bangkok combine strategic consulting with executive learning to support organizations in building stronger, future-ready businesses.</p>
+                    </div>
+
+                    <!-- Source Code -->
+                    <div class="partner-card" style="cursor: default;">
+                        <div class="partner-logo-box">
+                            <img src="./assets/partner_logos/sourcecode.png" alt="Source Code Pvt. Ltd.">
+                        </div>
+                        <h3 class="partner-role">Financial Technology Partner (Nepal)</h3>
+                        <p class="partner-name">Source Code Pvt. Ltd.</p>
+                        <p class="partner-description">Source Code Pvt. Ltd. is one of Nepal's leading Financial Technology (FinTech) companies, delivering innovative digital solutions for banks, financial institutions, and capital markets. Together with DCT Bangkok, the partnership combines cutting-edge financial technology with executive learning, leadership development, and digital transformation to help organizations accelerate innovation and business growth.</p>
+                    </div>
+
+                    <!-- Sealinks -->
+                    <div class="partner-card" style="cursor: default;">
+                        <div class="partner-logo-box">
+                            <img src="./assets/sealinks-logo.png" alt="Sealinks Holidays">
+                        </div>
+                        <h3 class="partner-role">Official Travel Partner (Nepal)</h3>
+                        <p class="partner-name">Sealinks Holidays</p>
+                        <p class="partner-description">Sealinks Holidays is DCT Bangkok's official travel partner, providing seamless travel and visa services for our international training programmes. From flights and transportation to visa assistance and travel coordination, Sealinks helps ensure a smooth and hassle-free experience for all participants.</p>
+                    </div>
+
+                    <!-- HackTech -->
+                    <div class="partner-card" style="cursor: default;">
+                        <div class="partner-logo-box">
+                            <img src="./assets/partner_logos/hacktech.png" alt="HackTech">
+                        </div>
+                        <h3 class="partner-role">Cybersecurity &amp; Digital Transformation Partner (Bahrain)</h3>
+                        <p class="partner-name">HackTech</p>
+                        <p class="partner-description">HackTech is a cybersecurity and technology consulting company specializing in cyber resilience, security advisory, digital transformation, and technical security services. Through our strategic partnership, DCT Bangkok and HackTech jointly deliver executive programmes in cybersecurity, AI, digital transformation, and leadership across South Asia, Southeast Asia, and the Middle East.</p>
+                    </div>
+
+                    <!-- Samriddhi Law -->
+                    <div class="partner-card" style="cursor: default;">
+                        <div class="partner-logo-box">
+                            <img src="./assets/partner_logos/samriddhi.png" alt="Samriddhi Law Pvt. Ltd.">
+                        </div>
+                        <h3 class="partner-role">Legal &amp; Corporate Advisory Partner (Nepal)</h3>
+                        <p class="partner-name">Samriddhi Law Pvt. Ltd.</p>
+                        <p class="partner-description">Samriddhi Law Pvt. Ltd. is a leading Nepalese law firm specializing in banking and finance, corporate and commercial law, mergers and acquisitions, infrastructure, intellectual property, and regulatory compliance. Together with DCT Bangkok, the firm has successfully co-delivered executive programmes, combining legal expertise with leadership development and organizational capability building.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
 
     <!-- Tours & Experience Page -->
     <div id="tours" class="page">
@@ -1820,7 +2067,7 @@ AI and Open Banking stood out, with excellent delivery and overall experience by
             <div class="content-container">
                 <h1 class="tours-title">Growth Beyond the Boardroom — Training, Tours, and New Opportunities</h1>
                 <p class="tours-description">We deliver high-impact corporate consulting and training paired with unforgettable cultural tours in Thailand, creating experiences that energize teams, spark collaboration, and open doors to fresh perspectives and expanded possibilities.</p>
-                
+
                 <div class="tours-features">
                     <div class="tour-feature">
                         <div class="tour-feature-icon">🏛️</div>
@@ -1835,22 +2082,17 @@ AI and Open Banking stood out, with excellent delivery and overall experience by
                         <div class="tour-feature-text">Optional leisure activities for a memorable experience</div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <section class="content-section alt">
-            <div class="content-container">
-                <div class="hero-image" style="height: auto; margin: 0 auto; max-width: 800px;">
-                <div class="image-grid">
-                    <img src="./assets/image bkk 1.png" alt="Photo 1">
-                    <img src="./assets/image bkk 2.png" alt="Photo 2">
-                    <img src="./assets/Image bkk 3.png" alt="Photo 3">
-                    <img src="./assets/image bkk 4.png" alt="Photo 4">
-                </div>
+                <!-- Tour photos inline in the hero section -->
+                <div style="margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1000px; margin-left: auto; margin-right: auto; margin-top: 50px;">
+                    <img src="./assets/tours_new/tour1.jpeg" alt="Tour Experience 1" style="width:100%; height:220px; object-fit:cover; border-radius:8px;">
+                    <img src="./assets/tours_new/tour2.jpeg" alt="Tour Experience 2" style="width:100%; height:220px; object-fit:cover; border-radius:8px;">
+                    <img src="./assets/tours_new/tour3.jpeg" alt="Tour Experience 3" style="width:100%; height:220px; object-fit:cover; border-radius:8px;">
+                    <img src="./assets/tours_new/tour4.jpeg" alt="Tour Experience 4" style="width:100%; height:220px; object-fit:cover; border-radius:8px;">
+                    <img src="./assets/tours_new/tour5.jpeg" alt="Tour Experience 5" style="width:100%; height:220px; object-fit:cover; border-radius:8px; grid-column: span 2;">
                 </div>
             </div>
         </section>
-
     </div>
 
     <!-- Contact Page -->
