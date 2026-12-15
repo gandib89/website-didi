@@ -2,7 +2,7 @@
 
 /* Tours Section */
 .tours-hero {
-    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    background: linear-gradient(135deg, var(--color-ink) 0%, #2d2d2d 100%);
     padding: 100px 0;
     color: white;
     text-align: center;
@@ -43,4 +43,35 @@
 .tour-feature-text {
     color: #e0e0e0;
     line-height: 1.6;
+}
+
+/* Tour photo grid: a row of 3 photos, then a row of 2 */
+.tour-photos {
+    max-width: 1000px;
+    margin: 50px auto 0;
+}
+
+.tour-photos-row {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.tour-photos-row:last-child {
+    margin-bottom: 0;
+}
+
+.tour-photos-row--3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.tour-photos-row--2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.tour-photos img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
 }
