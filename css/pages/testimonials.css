@@ -1,0 +1,126 @@
+/* Testimonials page */
+
+/* Testimonials Section Styling */
+
+.session-block {
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.session-header {
+    margin-bottom: 30px;
+    border-left: 4px solid #0066cc; /* Brand color accent */
+    padding-left: 20px;
+}
+
+.session-label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #0066cc;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.session-title {
+    font-size: 1.75rem;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.testimonials-page {
+    position: relative;
+    padding: 80px 20px;
+    background-color: rgb(226, 229, 214); /* Matches your body color */
+    overflow: hidden;
+    min-height: 800px;
+}
+
+/* Wavy Background Decoration */
+.wave-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(135, 206, 250, 0.4) 100%);
+    clip-path: polygon(0% 50%, 20% 40%, 45% 60%, 70% 40%, 100% 50%, 100% 100%, 0% 100%);
+    z-index: 1;
+}
+
+.testimonials-container {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+.testimonials-main-title {
+    text-align: center;
+    color: #1a1a1a;
+    margin-bottom: 50px;
+    font-size: 2.2rem;
+    font-weight: 600;
+}
+
+/* Grid Layout */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+/* Individual Card Styling */
+.testimonial-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Avatar Circle */
+.avatar {
+    width: 45px;
+    height: 45px;
+    background: #f0f2f5;
+    border-radius: 50%;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.author-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.author-role {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+.card-body {
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.7;
+}

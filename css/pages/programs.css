@@ -1,0 +1,62 @@
+/* Programs page: sub-tabs */
+
+/* Program Sub-Tabs */
+.program-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.program-tab-btn {
+    padding: 12px 28px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: -2px;
+    transition: all 0.3s;
+}
+
+.program-tab-btn:hover {
+    color: #0066cc;
+    background: #f0f4ff;
+}
+
+.program-tab-btn.active {
+    color: #0066cc;
+    border-bottom-color: #0066cc;
+    font-weight: 600;
+}
+
+.program-tab-content {
+    display: none;
+}
+
+.program-tab-content.active {
+    display: block;
+}
+
+/* Programs Grid */
+.programs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+}
+
+.program-section {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+}
+
+.program-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 24px;
+}

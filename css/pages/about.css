@@ -1,0 +1,34 @@
+/* About page */
+
+/* Core Values Grid */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.value-card {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    border-left: 4px solid rgb(20, 54, 57);
+    transition: all 0.3s;
+}
+
+.value-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.value-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.value-description {
+    color: #666;
+    line-height: 1.6;
+}

@@ -1,0 +1,104 @@
+/* Components: reusable pieces used on more than one page */
+
+.btn-hero-primary {
+    background: #1a1a1a;
+    color: white;
+    padding: 16px 28px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-hero-primary:hover {
+    background: #333;
+    transform: translateY(-1px);
+}
+
+.mission-vision {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+}
+
+.mission-card,
+.vision-card {
+    background: #f8f9fa;
+    padding: 40px;
+    border-radius: 12px;
+}
+
+.card-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.card-content {
+    color: #666;
+    line-height: 1.6;
+}
+
+.round-photo {
+  width: 250px;     /* adjust size */
+  height: 250px;    /* same as width to keep it circular */
+  object-fit: cover; /* ensures the image fills the circle */
+  border-radius: 50%; /* makes it round */
+  border: 4px solid rgb(20, 54, 57); /* optional: border around the circle */
+  margin: 20px auto;
+  display: block;
+}
+
+.person-name {
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 15px;
+  color: #333;
+}
+
+.person-position {
+  font-size: 18px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.program-category {
+    margin-bottom: 24px;
+}
+
+.category-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0066cc;
+    margin-bottom: 8px;
+}
+
+.category-list {
+    color: #666;
+    line-height: 1.8;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  gap: 15px; /* space between images */
+}
+
+.image-grid img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px; /* optional: rounded corners */
+}
+
+@media (max-width: 768px) {
+    .mission-vision {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}

@@ -1,0 +1,46 @@
+/* Tours & Experience page */
+
+/* Tours Section */
+.tours-hero {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    padding: 100px 0;
+    color: white;
+    text-align: center;
+}
+
+.tours-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.tours-description {
+    font-size: 20px;
+    color: #ccc;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.tours-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 80px;
+}
+
+.tour-feature {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.tour-feature-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+}
+
+.tour-feature-text {
+    color: #e0e0e0;
+    line-height: 1.6;
+}

@@ -1,0 +1,78 @@
+/* Blogs page */
+
+/* Blog Page Styles */
+.blog-post {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    margin-bottom: 60px;
+    text-align: left;
+}
+
+.blog-post-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+}
+
+.blog-post-meta {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 24px;
+}
+
+.blog-post-content h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+.blog-post-content p {
+    margin-bottom: 16px;
+    line-height: 1.7;
+    color: #333;
+}
+
+.blog-post-author {
+    margin-top: 30px;
+    font-style: italic;
+    color: #555;
+    text-align: right;
+}
+
+.blogs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.blog-card {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    border-left: 4px solid rgb(20, 54, 57);
+    transition: all 0.3s;
+    text-align: left;
+}
+
+.blog-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.blog-card-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.blog-card-content p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
