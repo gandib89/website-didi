@@ -23,29 +23,28 @@
         <div class="nav-container">
             <div class="logo">Dee Corporate Consulting and Training - Bangkok</div>
             <nav>
-                <!-- Add this button -->
-                <div class="menu-toggle" id="mobile-menu" onclick="toggleMobileMenu()">
+                <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Toggle menu" aria-controls="nav-list" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
-                </div>
+                </button>
                 <ul class="nav-menu" id="nav-list">
-                    <li><a href="#" onclick="showPage('home')" class="nav-link active">Home</a></li>
-                    <li><a href="#" onclick="showPage('about')" class="nav-link">About Us</a></li>
-                    <li><a href="#" onclick="showPage('programs')" class="nav-link">Programs</a></li>
-                    <!-- <li><a href="#" onclick="showPage('resource')" class="nav-link">Resource Pool</a></li> -->
-                    <li><a href="#" onclick="showPage('testimonials')" class="nav-link">Testimonials</a></li>
-                    <li><a href="#" onclick="showPage('partnerships')" class="nav-link">Partnerships</a></li>
-                    <li><a href="#" onclick="showPage('tours')" class="nav-link">Tours & Experience</a></li>
-                    <li><a href="#" onclick="showPage('contact')" class="nav-link">Contact Us</a></li>
-                    <li><a href="#" onclick="showPage('blogs')" class="nav-link">Blogs</a></li>
+                    <li><a href="#home" data-page="home" class="nav-link">Home</a></li>
+                    <li><a href="#about" data-page="about" class="nav-link">About Us</a></li>
+                    <li><a href="#programs" data-page="programs" class="nav-link">Programs</a></li>
+                    <!-- <li><a href="#resource" data-page="resource" class="nav-link">Resource Pool</a></li> -->
+                    <li><a href="#testimonials" data-page="testimonials" class="nav-link">Testimonials</a></li>
+                    <li><a href="#partnerships" data-page="partnerships" class="nav-link">Partnerships</a></li>
+                    <li><a href="#tours" data-page="tours" class="nav-link">Tours & Experience</a></li>
+                    <li><a href="#contact" data-page="contact" class="nav-link">Contact Us</a></li>
+                    <li><a href="#blogs" data-page="blogs" class="nav-link">Blogs</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <!-- Home Page -->
-    <div id="home" class="page active">
+    <div class="page active" data-page="home">
         <!-- Hero Section -->
         <section class="hero">
             <div class="hero-container">
@@ -54,7 +53,7 @@
                     <h1 class="hero-title">Beyond Consulting & Training — Inspiring Real Transformation</h1>
                     <p class="hero-description">Empower your team through immersive, hands-on corporate consulting and training in Bangkok, Thailand, crafted by a powerhouse team. Our programs are not just sessions - they're strategic, tailored experiences built to deliver real results.</p>
                     <div class="hero-buttons">
-                        <a href="#" onclick="showPage('contact')" class="btn-hero-primary">Start Your Journey</a>
+                        <a href="#contact" class="btn-hero-primary">Start Your Journey</a>
                     </div>
                 </div>
                 <div class="hero-image">
@@ -138,7 +137,7 @@
     </div>
 
     <!-- About Us Page -->
-    <div id="about" class="page">
+    <div class="page" data-page="about">
         <section class="content-section">
             <div class="content-container">
                 <h1 class="section-title">About Dee Corporate Consulting and Training</h1>
@@ -205,15 +204,15 @@
     </div>
 
     <!-- Programs Page -->
-    <div id="programs" class="page">
+    <div class="page" data-page="programs">
         <section class="content-section">
             <div class="content-container">
                 <h1 class="section-title">Our Programs</h1>
 
                 <!-- Sub-tab buttons -->
                 <div class="program-tabs">
-                    <button class="program-tab-btn active" onclick="showProgramTab('completed', this)">Completed Training Programs</button>
-                    <button class="program-tab-btn" onclick="showProgramTab('upcoming', this)">Upcoming Training Programs</button>
+                    <button class="program-tab-btn active" data-tab="completed">Completed Training Programs</button>
+                    <button class="program-tab-btn" data-tab="upcoming">Upcoming Training Programs</button>
                 </div>
 
                 <!-- Completed Training Programs Tab -->
@@ -511,7 +510,7 @@
     </div>
 
     <!-- Resource Pool Page
-    <div id="resource" class="page">
+    <div class="page" data-page="resource">
         <section class="content-section">
             <div class="content-container">
                 <div class="content-section alt" style="margin-top: 60px; padding: 40px; background: #f8f9fa; border-radius: 12px;">
@@ -571,7 +570,7 @@
     </div> -->
 
     <!-- Testimonials
-    <div id="testimonials" class="page">
+    <div class="page" data-page="testimonials">
         <section class="content-section">
             <div class="content-container">
                 <h1 class="section-title">Testimonials</h1>
@@ -618,7 +617,7 @@
     </div> -->
 
     <!-- Testimonials -->
-    <div id="testimonials" class="page">
+    <div class="page" data-page="testimonials">
         <div class="wave-bg"></div>
         
         <section class="testimonials-container">
@@ -886,7 +885,7 @@ AI and Open Banking stood out, with excellent delivery and overall experience by
 
 
     <!-- Partnerships Page -->
-    <div id="partnerships" class="page">
+    <div class="page" data-page="partnerships">
         <section class="content-section">
             <div class="content-container">
                 <h1 class="section-title">Our Partners</h1>
@@ -948,7 +947,7 @@ AI and Open Banking stood out, with excellent delivery and overall experience by
     </div>
 
     <!-- Tours & Experience Page -->
-    <div id="tours" class="page">
+    <div class="page" data-page="tours">
         <section class="tours-hero">
             <div class="content-container">
                 <h1 class="tours-title">Growth Beyond the Boardroom — Training, Tours, and New Opportunities</h1>
@@ -988,7 +987,7 @@ AI and Open Banking stood out, with excellent delivery and overall experience by
     </div>
 
     <!-- Contact Page -->
-    <div id="contact" class="page">
+    <div class="page" data-page="contact">
         <section class="contact">
             <div class="contact-container">
                 <h1 class="contact-title">Let's Build Something Great Together</h1>
@@ -1059,7 +1058,7 @@ AI and Open Banking stood out, with excellent delivery and overall experience by
     </div>
 
         <!-- Blogs Page -->
-    <div id="blogs" class="page">
+    <div class="page" data-page="blogs">
         <section class="content-section">
             <div class="content-container">
                 <h1 class="section-title">Our Blogs</h1>
@@ -1142,101 +1141,8 @@ AI and Open Banking stood out, with excellent delivery and overall experience by
     </footer>
 
     
+    <script src="./js/navigation.js" defer></script>
+    <script src="./js/program-tabs.js" defer></script>
+    <script src="./js/contact-form.js" defer></script>
 </body>
-<script>
-
-        // Program sub-tab switching
-        function showProgramTab(tabId, btn) {
-            document.querySelectorAll('.program-tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.program-tab-btn').forEach(el => el.classList.remove('active'));
-            document.getElementById('program-tab-' + tabId).classList.add('active');
-            btn.classList.add('active');
-        }
-
-        // Toggle menu bar
-        function toggleMobileMenu() {
-            const navList = document.getElementById('nav-list');
-            navList.classList.toggle('mobile-active');
-        }
-
-        // Modify your existing showPage function to close the menu after clicking a link
-        function showPage(pageId) {
-            // Hide all pages
-            const pages = document.querySelectorAll('.page');
-            pages.forEach(page => page.classList.remove('active'));
-            
-            // Show selected page
-            document.getElementById(pageId).classList.add('active');
-            
-            // Update navigation active state
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(link => link.classList.remove('active'));
-            
-            // Check if the clicked element is an event before trying to access target
-            if (window.event) {
-                window.event.target.classList.add('active');
-            }
-
-            // --- ADD THIS PART ---
-            // Close mobile menu after clicking a link
-            const navList = document.getElementById('nav-list');
-            navList.classList.remove('mobile-active');
-            // ---------------------
-
-            window.scrollTo(0, 0);
-        }
-
-        // Form submission handling
-        document.getElementById('contactForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const submitBtn = document.getElementById('submitBtn');
-            const formMessage = document.getElementById('formMessage');
-            
-            // Get form data
-            const formData = new FormData(this);
-            const data = {};
-            formData.forEach((value, key) => {
-                data[key] = value;
-            });
-            
-            // Disable submit button
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-            
-            try {
-                // Replace with your actual API endpoint or email service
-                const response = await fetch('https://formspree.io/f/mvgbzdyy', {
-                    method: 'POST',
-                    headers: { 
-                        'Content-Type': 'application/json',
-                        'Accept':'application/json'
-                    },
-                    body: JSON.stringify(data)
-                });
-                
-                if (response.ok) {
-                    formMessage.textContent = 'Thank you! Your inquiry has been sent successfully. We\'ll get back to you within 24 hours to discuss your training needs. If you do not get a message within 24 hours, please contact us at dctbangkok@gmail.com';
-                    formMessage.className = 'form-message success';
-                    formMessage.style.display = 'block';
-                    this.reset();
-                } else {
-                    throw new Error('Failed to send inquiry');
-                }
-            } catch (error) {
-                formMessage.textContent = 'Sorry, there was an error sending your inquiry. Please try contacting us directly via email at dctbangkok@gmail.com';
-                formMessage.className = 'form-message error';
-                formMessage.style.display = 'block';
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Send Inquiry';
-            }
-        });
-
-        // Mobile menu handling (if needed)
-        document.addEventListener('DOMContentLoaded', function() {
-            // Initialize with home page
-            showPage('home');
-        });
-    </script>
 </html>
