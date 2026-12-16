@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import PageHead from '../components/PageHead.astro'
+import Photo from '../components/Photo.astro'
+
+const insightEntries = (await getCollection('insights', ({ data }) => data.published)).sort(
+  (a, b) => a.data.order - b.data.order,
+)
+const renderedInsights = await Promise.all(
+  insightEntries.map(async (entry) => ({
+    entry,
+    ...(await render(entry)),
+  })),
+)
+const briefs = (await getCollection('briefs'))
+  .map((b) => b.data)
+  .sort((a, b) => a.order - b.order)
+---
+<BaseLayout>
+  <PageHead
+    crumb="Blogs"
+    title="Our Blogs"
+    photos={[
+      ['Digital_banking_sanima/IMG_9423%202.JPEG', 'A full classroom at a Bangkok programme'],
+      ['AI_banking_siddhartha/IMG_5202.JPG', 'AI in banking programme group in front of the screen'],
+      ['Digital_banking_II/IMG_8573.jpeg', 'A session in a Bangkok training room'],
+    ]}
+  />
+  <section aria-labelledby="post-h">
+    <div class="wrap">
+      {renderedInsights.map(({ entry, Content }, i) => (
+        <article class="article">
+          <h2 id={i === 0 ? 'post-h' : undefined}>{entry.data.title}</h2>
+          <p class="post-meta">By {entry.data.author}</p>
+          <Content />
+          {entry.data.inlinePhoto && !entry.body?.includes(entry.data.inlinePhoto.path) && (
+            <div class="photo">
+              <Photo path={entry.data.inlinePhoto.path} alt={entry.data.inlinePhoto.alt} />
+            </div>
+          )}
+          <p class="byline"><strong>By {entry.data.bylineName}</strong><br />{entry.data.bylineRole}<br />{entry.data.bylineOrg}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="about" aria-labelledby="more-h">
+    <div class="wrap">
+      <h2 id="more-h">More Insights</h2>
+      <div class="grid3">
+        {briefs.map((b) => (
+          <div class="feat">
+            <h3>{b.title}</h3>
+            {b.paras.map((p) => <p>{p}</p>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

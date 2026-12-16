@@ -1,0 +1,27 @@
+---
+import Photo from './Photo.astro'
+
+interface Props {
+  photos: [string, string][]
+}
+
+const { photos } = Astro.props
+---
+<div class="mosaic" data-mosaic>
+  {photos.map(([p, alt]) => <div class="photo"><Photo path={p} alt={alt} /></div>)}
+</div>
+
+<script>
+  document.querySelectorAll('[data-mosaic]').forEach((el) => {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          el.classList.add('in')
+          io.disconnect()
+        }
+      },
+      { threshold: 0.2 },
+    )
+    io.observe(el)
+  })
+</script>

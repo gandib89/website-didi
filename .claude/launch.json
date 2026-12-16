@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "dct-react", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5181", "--strictPort"], "port": 5181 },
+    { "name": "dct-5171", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5171", "--strictPort"], "port": 5171 }
+  ]
+}

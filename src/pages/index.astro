@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import LotusPreloader from '../components/LotusPreloader.astro'
+import Photo from '../components/Photo.astro'
+import Mosaic from '../components/Mosaic.astro'
+import Gallery from '../components/Gallery.astro'
+import { navLabel } from '../lib/nav'
+import { getSiteSettings } from '../lib/site'
+
+const allProgrammes = (await getCollection('programmes'))
+  .map((p) => p.data)
+  .sort((a, b) => a.order - b.order)
+const HOME_PROGRAMMES = allProgrammes.filter((p) => p.featuredOnHome)
+const { logoGroups, highlights, mosaic } = await getSiteSettings()
+---
+<BaseLayout>
+  <script is:inline slot="head">
+    (() => {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        if (window.sessionStorage.getItem('dct-lotus-seen') === '1') return
+        window.sessionStorage.setItem('dct-lotus-seen', '1')
+        document.documentElement.dataset.lotusPreloader = 'active'
+      } catch {}
+    })()
+  </script>
+  <LotusPreloader />
+  <section class="hero hero-sp">
+    <div class="wrap sp-wrap">
+      <div class="sp-text" data-enter>
+        <h1>Executive Training in Bangkok for Bank and Finance Teams</h1>
+        <p>Tailor-made programmes that pair classroom sessions with visits to Thai institutions such as EGAT. 13 banks and insurers from Nepal have sent their teams.</p>
+        <a class="btn" href="/contact">Plan your programme</a>
+      </div>
+      <div class="photo sp-photo"><Photo path="hero_new.jpeg" loading="eager" fetchpriority="high" alt="DCT Bangkok training group" /></div>
+    </div>
+  </section>
+
+  <section class="logos" aria-labelledby="logos-h">
+    <div class="wrap">
+      <h2 id="logos-h">Trusted by Leading Financial Institutions</h2>
+      {logoGroups.map((group) => (
+        <div class="logo-group">
+          <h3>{group.title}</h3>
+          <div class="logo-row">
+            {group.logos.map((logo) => <Photo path={logo.path} w={240} alt={logo.name} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="photo why-photo"><Photo path="Infrastructure_Project_Financing/IMG_6363.jpeg" alt="A classroom session on infrastructure project financing" /></div>
+      <div>
+        <h2 id="why-h">Key Highlights</h2>
+        <dl class="why-list">
+          {highlights.map((h) => <div><dt>{h.title}</dt><dd>{h.description}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="recent-h">
+    <div class="wrap">
+      <div class="more">
+        <h2 id="recent-h">Our Programs</h2>
+        <a class="link" href="/programmes">{navLabel('/programmes')} →</a>
+      </div>
+      <div class="prog-grid">
+        {HOME_PROGRAMMES.map((p) => (
+          <button type="button" class="prog" data-open-gallery={p.id}>
+            <div class="photo"><Photo path={p.cover} alt="" /></div>
+            <h3>{p.title}</h3>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wall" aria-label="Photos">
+    <div class="wrap">
+      <Mosaic photos={mosaic.map((m) => [m.path, m.alt] as [string, string])} />
+    </div>
+  </section>
+
+  <Gallery programmes={HOME_PROGRAMMES} />
+</BaseLayout>

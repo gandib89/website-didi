@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import PageHead from '../components/PageHead.astro'
+import { getSiteSettings } from '../lib/site'
+
+const { contact } = await getSiteSettings()
+---
+<BaseLayout showCloseBand={false}>
+  <PageHead
+    crumb="Contact Us"
+    title="Let's Build Something Great Together"
+    lede="Contact us to book your training experience"
+    photos={[
+      ['Leadership_kumari/IMG_4773.jpeg', 'A leadership classroom session'],
+      ['Infrastructure_Project_Financing/f8497358-5d69-4d09-86f1-1bcf4c0926a9.JPG', 'Infrastructure financing programme group'],
+      ['Digital_banking_sanima/IMG_9425.jpeg', 'A digital banking session'],
+    ]}
+  />
+  <section aria-label="Contact Us">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <ul class="contact-list" style="margin-top:0">
+          <li><b>Email</b><a class="link" href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><b>WhatsApp</b><a class="link" href={contact.whatsappLink}>{contact.whatsapp}</a></li>
+          <li><b>Address</b><span>{contact.office}</span></li>
+          <li><b></b><span><a class="link" href={contact.linkedin}>LinkedIn</a> · <a class="link" href={contact.facebook}>Facebook</a></span></li>
+        </ul>
+      </div>
+
+      <form class="form" novalidate data-enquiry-form data-email={contact.email}>
+        <label class="field">Name *<input name="name" autocomplete="name" required placeholder="Your full name" aria-invalid="false" /><span class="err"></span></label>
+        <label class="field">Company *<input name="company" autocomplete="organization" required placeholder="Your company name" aria-invalid="false" /><span class="err"></span></label>
+        <label class="field">Email Address *<input name="email" type="email" autocomplete="email" required placeholder="your.email@example.com" aria-invalid="false" /><span class="err"></span></label>
+        <label class="field">Phone Number *<input name="phone" type="tel" autocomplete="tel" required placeholder="+1 (555) 123-4567" aria-invalid="false" /><span class="err"></span></label>
+        <label class="field full">Training Needs *<textarea name="needs" required placeholder="Describe your training requirements and objectives..." aria-invalid="false"></textarea><span class="err"></span></label>
+        <label class="field full">Budget for Resource Preparation<input name="budget" placeholder="Amount in USD" /></label>
+        <button class="btn" type="submit">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const REQUIRED = ['name', 'company', 'email', 'phone', 'needs'] as const
+  type Field = (typeof REQUIRED)[number]
+
+  const form = document.querySelector<HTMLFormElement>('[data-enquiry-form]')
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      const d = Object.fromEntries(new FormData(form)) as Record<string, string>
+      const next: Partial<Record<Field, string>> = {}
+
+      for (const f of REQUIRED) {
+        if (!d[f]?.trim()) next[f] = 'Please fill this in.'
+      }
+      const emailEl = form.elements.namedItem('email') as HTMLInputElement | null
+      if (!next.email && emailEl && !emailEl.checkValidity()) {
+        next.email = 'Enter a valid email address.'
+      }
+
+      for (const f of REQUIRED) {
+        const input = form.elements.namedItem(f) as HTMLInputElement | HTMLTextAreaElement | null
+        const err = input?.parentElement?.querySelector('.err')
+        if (input) input.setAttribute('aria-invalid', next[f] ? 'true' : 'false')
+        if (err) err.textContent = next[f] ?? ''
+      }
+
+      const first = REQUIRED.find((f) => next[f])
+      if (first) {
+        ;(form.elements.namedItem(first) as HTMLElement | null)?.focus()
+        return
+      }
+
+      const body = `Name: ${d.name}\nCompany: ${d.company}\nEmail: ${d.email}\nPhone: ${d.phone}\nBudget: ${d.budget || 'Not given'}\n\nTraining needs:\n${d.needs}`
+      const email = form.dataset.email || ''
+      const params = new URLSearchParams({
+        view: 'cm',
+        fs: '1',
+        to: email,
+        su: `Training enquiry from ${d.company}`,
+        body,
+      })
+      const gmailUrl = `https://mail.google.com/mail/?${params.toString()}`
+      const win = window.open(gmailUrl, '_blank', 'noopener,noreferrer')
+      if (!win) window.location.href = gmailUrl
+    })
+  }
+</script>

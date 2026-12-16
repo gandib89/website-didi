@@ -1,0 +1,33 @@
+---
+import { ORIGIN, resized } from '../lib/media'
+
+interface Props {
+  path: string
+  w?: number
+  loading?: 'lazy' | 'eager'
+  fetchpriority?: 'high' | 'low' | 'auto'
+  class?: string
+  alt: string
+}
+
+const {
+  path,
+  w = 1600,
+  loading = 'lazy',
+  fetchpriority,
+  class: className,
+  alt,
+} = Astro.props
+
+const isLocal = path.startsWith('/')
+const src = isLocal ? path : resized(path, w)
+---
+<img
+  src={src}
+  alt={alt}
+  loading={loading}
+  fetchpriority={fetchpriority}
+  class={className}
+  data-fallback={isLocal ? undefined : ORIGIN + path}
+  onerror={isLocal ? undefined : "if(this.src.includes('wsrv.nl')){this.onerror=null;this.src=this.dataset.fallback||''}"}
+/>

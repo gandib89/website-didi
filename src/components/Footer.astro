@@ -1,0 +1,19 @@
+---
+import { NAV } from '../lib/nav'
+import { getSiteSettings } from '../lib/site'
+
+const { brand, brandIcon, contact } = await getSiteSettings()
+---
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <a class="brand" href="/"><img src={brandIcon} alt="" />{brand}</a>
+      </div>
+      <ul>{NAV.slice(0, 4).map((n) => <li><a href={n.to}>{n.label}</a></li>)}</ul>
+      <ul>{NAV.slice(4).map((n) => <li><a href={n.to}>{n.label}</a></li>)}</ul>
+      <ul><li><a href={contact.linkedin}>LinkedIn</a></li><li><a href={contact.facebook}>Facebook</a></li><li><a href={`mailto:${contact.email}`}>Email</a></li></ul>
+    </div>
+    <div class="f-bot"><span>© 2025 Dee Corporate Training &amp; Consulting. All rights reserved. | Global Training Experience with Thailand Delivery</span></div>
+  </div>
+</footer>

@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import PageHead from '../components/PageHead.astro'
+import Photo from '../components/Photo.astro'
+import PhotoSlider from '../components/PhotoSlider.astro'
+
+const allProgrammes = (await getCollection('programmes'))
+  .map((p) => p.data)
+  .sort((a, b) => a.order - b.order)
+const upcoming = (await getCollection('upcoming'))
+  .map((u) => u.data)
+  .sort((a, b) => a.order - b.order)
+---
+<BaseLayout>
+  <PageHead
+    crumb="Programs"
+    title="Our Programs"
+    photos={[
+      ['AI_banking_siddhartha/IMG_4623.jpeg', 'A participant working through an exercise on a laptop'],
+      ['Digital_banking_sanima/IMG_9644%202.jpeg', 'Sanima Bank programme participants together'],
+      ['Digital_banking_II/IMG_8579.jpeg', 'A digital banking classroom session'],
+    ]}
+  />
+
+  <section aria-label="Our Programs">
+    <div class="wrap">
+      <div class="seg" role="tablist" aria-label="Our Programs" data-segmented>
+        <span class="seg-pill" aria-hidden="true"></span>
+        <button type="button" role="tab" id="prog-tab-0" aria-controls="prog-panel-0" aria-selected="true" tabindex="0">Completed Training Programs</button>
+        <button type="button" role="tab" id="prog-tab-1" aria-controls="prog-panel-1" aria-selected="false" tabindex="-1">Upcoming Training Programs</button>
+      </div>
+
+      <div role="tabpanel" id="prog-panel-0" aria-labelledby="prog-tab-0">
+        {allProgrammes.map((p) => (
+          <div class="lead-prog">
+            <PhotoSlider images={p.photos.map((ph, i) => [ph, `${p.title}, photo ${i + 1}`])} />
+            <div class="prog-text">
+              <div class="prog-body" id={`prog-body-${p.id}`}>
+                <h3>{p.title}</h3>
+                {p.paras.map((t) => <p>{t}</p>)}
+              </div>
+              <button type="button" class="link text-btn" aria-expanded="false" aria-controls={`prog-body-${p.id}`} data-toggle-more>See more</button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div role="tabpanel" id="prog-panel-1" aria-labelledby="prog-tab-1" hidden>
+        <div class="up-grid">
+          {upcoming.map((g) => (
+            <div class="up">
+              <h3>{g.title}</h3>
+              <ul>
+                {g.items.map((i) => <li>{i}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="format-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="format-h">Delivery Format</h2>
+        <p class="lede">On-site in Thailand, with the option to include curated short tours for cultural immersion, global exposure, and enhanced team bonding.</p>
+      </div>
+      <div class="photo" style="aspect-ratio:4/3"><Photo path="Infrastructure_Project_Financing/IMG_6473.jpeg" alt="Programme group during an institutional visit in Thailand" /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-segmented]').forEach((seg) => {
+    const pill = seg.querySelector<HTMLElement>('.seg-pill')
+    const tabs = Array.from(seg.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
+    if (!pill || tabs.length === 0) return
+
+    let current = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'))
+
+    const place = (animate: boolean) => {
+      const b = tabs[current]
+      if (!b) return
+      if (!animate) pill.style.transition = 'none'
+      pill.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`
+      pill.style.width = `${b.offsetWidth}px`
+      pill.style.height = `${b.offsetHeight}px`
+      if (!animate) {
+        void pill.offsetWidth
+        pill.style.transition = ''
+      }
+    }
+
+    const select = (next: number) => {
+      current = next
+      tabs.forEach((t, i) => {
+        const active = i === current
+        t.setAttribute('aria-selected', String(active))
+        t.tabIndex = active ? 0 : -1
+        const panelId = t.getAttribute('aria-controls')
+        const panel = panelId ? document.getElementById(panelId) : null
+        if (panel) panel.hidden = !active
+      })
+      place(true)
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i))
+      tab.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+        if (!d) return
+        const next = (i + d + tabs.length) % tabs.length
+        tabs[next]?.focus()
+        select(next)
+      })
+    })
+
+    place(false)
+    const ro = new ResizeObserver(() => place(true))
+    ro.observe(seg)
+  })
+
+  document.querySelectorAll<HTMLButtonElement>('[data-toggle-more]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('aria-controls')
+      const body = targetId ? document.getElementById(targetId) : null
+      if (!body) return
+      const open = body.classList.toggle('open')
+      btn.setAttribute('aria-expanded', String(open))
+      btn.textContent = open ? 'See less' : 'See more'
+    })
+  })
+</script>

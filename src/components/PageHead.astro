@@ -1,0 +1,26 @@
+---
+import Photo from './Photo.astro'
+
+interface Props {
+  title: string
+  lede?: string
+  crumb?: string
+  photos: [string, string][]
+}
+
+const { title, lede, crumb, photos } = Astro.props
+const [a, main, b] = photos
+---
+<section class="hero hero-stage">
+  <div class="wrap hero-stage-text" data-enter>
+    {crumb && <p class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>{crumb}</span></p>}
+    <h1>{title}</h1>
+    {lede && <p>{lede}</p>}
+    <slot />
+  </div>
+  <div class="wrap stage">
+    <div class="photo side"><Photo path={a[0]} w={800} loading="eager" alt={a[1]} /></div>
+    <div class="photo"><Photo path={main[0]} loading="eager" fetchpriority="high" alt={main[1]} /></div>
+    <div class="photo side"><Photo path={b[0]} w={800} loading="eager" alt={b[1]} /></div>
+  </div>
+</section>

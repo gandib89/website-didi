@@ -1,0 +1,150 @@
+{
+  "siteTitle": "Dee Corporate Consulting and Training - Bangkok | Global Training Experience with Thailand Delivery",
+  "brand": "Dee Corporate Consulting and Training - Bangkok",
+  "brandIcon": "/brand-icon.svg",
+  "cta": "Start Your Journey",
+  "contact": {
+    "email": "dctbangkok@gmail.com",
+    "whatsapp": "+66955301427",
+    "whatsappLink": "https://wa.me/66955301427",
+    "office": "P23 Building, 11/2 Soi Sukhumvit 23, Khwaeng Khlong Toei Nuea, Watthana, Krung Thep Maha Nakhon 10110, Thailand",
+    "linkedin": "https://www.linkedin.com/company/dctbangkok",
+    "facebook": "https://www.facebook.com/dctbangkok"
+  },
+  "logoGroups": [
+    {
+      "title": "Commercial Banks",
+      "logos": [
+        {
+          "path": "trusted_logos/citizens_bank.jpeg",
+          "name": "Citizens Bank"
+        },
+        {
+          "path": "trusted_logos/nimb.png",
+          "name": "NIMB"
+        },
+        {
+          "path": "trusted_logos/sanima.png",
+          "name": "Sanima Bank"
+        },
+        {
+          "path": "trusted_logos/global_ime.webp",
+          "name": "Global IME Bank"
+        },
+        {
+          "path": "trusted_logos/kumari.jpeg",
+          "name": "Kumari Bank"
+        },
+        {
+          "path": "trusted_logos/machhapuchchhre.jpg",
+          "name": "Machhapuchchhre Bank"
+        },
+        {
+          "path": "trusted_logos/siddhartha.jpg",
+          "name": "Siddhartha Bank"
+        },
+        {
+          "path": "trusted_logos/prime_commercial.png",
+          "name": "Prime Commercial Bank"
+        }
+      ]
+    },
+    {
+      "title": "Development Banks",
+      "logos": [
+        {
+          "path": "trusted_logos/shine_resunga.jpeg",
+          "name": "Shine Resunga Development Bank"
+        },
+        {
+          "path": "trusted_logos/mahalaxmi.jpeg",
+          "name": "Mahalaxmi Bikas Bank"
+        },
+        {
+          "path": "trusted_logos/shangrila.jpeg",
+          "name": "Shangri-la Development Bank"
+        },
+        {
+          "path": "trusted_logos/muktinath.jpeg",
+          "name": "Muktinath Bikas Bank"
+        }
+      ]
+    },
+    {
+      "title": "Insurance Organizations",
+      "logos": [
+        {
+          "path": "trusted_logos/neco.jpg",
+          "name": "Neco Insurance"
+        }
+      ]
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Tailor-Made & On-Demand",
+      "description": "Every program is designed around your unique goals, challenges, and growth trajectory."
+    },
+    {
+      "title": "Global Perspective Meets Local Immersion",
+      "description": "Elevate your team's mindset through international-standard training delivered in one of Asia's most vibrant business and cultural hubs."
+    },
+    {
+      "title": "Expert Trainers. Real World Experience",
+      "description": "Learn from seasoned professionals with real-world experience—supported by modern infrastructure that inspires performance."
+    }
+  ],
+  "mosaic": [
+    {
+      "path": "Leadership_kumari/IMG_4727%202.jpeg",
+      "alt": "Leadership programme participants in a workshop"
+    },
+    {
+      "path": "Digital_banking_II/IMG_8477.jpeg",
+      "alt": "Digital banking session in progress"
+    },
+    {
+      "path": "AI_banking_siddhartha/IMG_5195.JPG",
+      "alt": "AI in banking programme group"
+    },
+    {
+      "path": "Infrastructure_Project_Financing/IMG_6240.jpeg",
+      "alt": "Infrastructure financing classroom session"
+    },
+    {
+      "path": "Digital_banking_sanima/IMG_9532.jpeg",
+      "alt": "Sanima Bank programme participants"
+    },
+    {
+      "path": "IMG_6432.jpeg",
+      "alt": "Digital transformation programme group photo"
+    },
+    {
+      "path": "Digital_mindset_corp_func/Image%2016.jpeg",
+      "alt": "Digital mindset workshop"
+    }
+  ],
+  "tourFeatures": [
+    "Cultural excursions & sightseeing",
+    "Networking dinners & team-building events",
+    "Optional leisure activities for a memorable experience"
+  ],
+  "tourPhotos": [
+    {
+      "path": "tours_new/tour2.jpeg",
+      "alt": "Tour Experience 2"
+    },
+    {
+      "path": "tours_new/tour3.jpeg",
+      "alt": "Tour Experience 3"
+    },
+    {
+      "path": "tours_new/tour4.jpeg",
+      "alt": "Tour Experience 4"
+    },
+    {
+      "path": "tours_new/tour5.jpeg",
+      "alt": "Tour Experience 5"
+    }
+  ]
+}

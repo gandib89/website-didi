@@ -1,0 +1,287 @@
+---
+// Home-page lotus-bloom preloader (Approach A: separated transparent AVIF/WebP layers,
+// compositor-only CSS transforms, progressive & accessible by default).
+---
+
+<div id="lotus-preloader" class="lotus-preloader" hidden aria-hidden="true">
+  <div class="lotus-preloader__inner">
+    <div class="lotus-preloader__stage">
+      <span class="lotus-preloader__layer lotus-preloader__core"></span>
+      <span class="lotus-preloader__layer lotus-preloader__side lotus-preloader__left"></span>
+      <span class="lotus-preloader__layer lotus-preloader__side lotus-preloader__right"></span>
+      <span class="lotus-preloader__layer lotus-preloader__center"></span>
+    </div>
+    <span class="lotus-preloader__wordmark">DCT Bangkok</span>
+  </div>
+</div>
+
+<style is:global>
+  /* Hidden by default when JS is disabled, reduced motion is set, or session already saw it */
+  .lotus-preloader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    place-items: center;
+    background: var(--bg, #e2e6e8);
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 0.34s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+      display 0.34s;
+    /* Separate declaration per Modern Web Guidance so older browsers still run opacity transition */
+    transition-behavior: allow-discrete;
+  }
+
+  /* Armed synchronously from <head> before first paint to prevent hero FOUC */
+  html[data-lotus-preloader='active'] .lotus-preloader {
+    display: grid;
+    opacity: 1;
+  }
+
+  @starting-style {
+    html[data-lotus-preloader='active'] .lotus-preloader {
+      opacity: 1;
+    }
+  }
+
+  /* Exit state for both native allow-discrete ([hidden]) and coordinated dissolving state */
+  html[data-lotus-preloader='dissolving'] .lotus-preloader {
+    display: grid;
+    opacity: 0;
+  }
+
+  html[data-lotus-preloader='active'] .lotus-preloader:where([data-closing]),
+  .lotus-preloader:where([hidden], [data-closing]) {
+    opacity: 0;
+  }
+
+  .lotus-preloader[hidden] {
+    display: none;
+  }
+
+  .lotus-preloader__inner {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    transition: transform 0.34s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  html[data-lotus-preloader='dissolving'] .lotus-preloader__inner,
+  .lotus-preloader:where([hidden], [data-closing]) .lotus-preloader__inner {
+    transform: scale(1.03);
+  }
+
+  .lotus-preloader__stage {
+    position: relative;
+    width: clamp(124px, 18vw, 148px);
+    aspect-ratio: 1;
+  }
+
+  .lotus-preloader__layer {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    transform-origin: 50% 78%;
+    will-change: transform, opacity;
+  }
+
+  /* Pure CSS radial watercolor breath (0 bytes, 0 extra requests, clipped safely inside box) */
+  .lotus-preloader__core {
+    background-image: radial-gradient(
+      closest-side at 50% 62%,
+      rgba(47, 122, 128, 0.18) 0%,
+      rgba(23, 69, 74, 0.06) 52%,
+      rgba(23, 69, 74, 0) 100%
+    );
+  }
+
+  .lotus-preloader__center {
+    background-image: url('/assets/preloader/center-petal.png');
+    background-image: image-set(
+      url('/assets/preloader/center-petal.avif') type('image/avif') 1x,
+      url('/assets/preloader/center-petal-2x.avif') type('image/avif') 2x,
+      url('/assets/preloader/center-petal.webp') type('image/webp') 1x,
+      url('/assets/preloader/center-petal-2x.webp') type('image/webp') 2x
+    );
+  }
+
+  .lotus-preloader__side {
+    background-image: url('/assets/preloader/side-petal.png');
+    background-image: image-set(
+      url('/assets/preloader/side-petal.avif') type('image/avif') 1x,
+      url('/assets/preloader/side-petal-2x.avif') type('image/avif') 2x,
+      url('/assets/preloader/side-petal.webp') type('image/webp') 1x,
+      url('/assets/preloader/side-petal-2x.webp') type('image/webp') 2x
+    );
+  }
+
+  .lotus-preloader__right {
+    transform: scaleX(-1);
+  }
+
+  .lotus-preloader__wordmark {
+    font: 600 0.75rem/1 'General Sans', system-ui, sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent, #17454a);
+    opacity: 0.85;
+  }
+
+  /* Opt in to motion only when user has no reduced-motion preference */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-lotus-preloader='active'] .lotus-preloader__core {
+      animation: lotus-core-bloom 0.85s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+    }
+
+    html[data-lotus-preloader='active'] .lotus-preloader__center {
+      animation: lotus-center-bloom 0.82s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+    }
+
+    html[data-lotus-preloader='active'] .lotus-preloader__left {
+      animation: lotus-left-bloom 0.9s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.08s both;
+    }
+
+    html[data-lotus-preloader='active'] .lotus-preloader__right {
+      animation: lotus-right-bloom 0.9s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.08s both;
+    }
+
+    html[data-lotus-preloader='active'] .lotus-preloader__wordmark {
+      animation: lotus-mark-reveal 0.6s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.24s both;
+    }
+
+    /* Hold hero [data-enter] entrance while preloader blooms; unpauses in sync as dissolve begins */
+    html[data-lotus-preloader='active'] [data-enter] > * {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes lotus-core-bloom {
+    from {
+      opacity: 0;
+      transform: scale(0.55);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes lotus-center-bloom {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0) scale(0.84);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes lotus-left-bloom {
+    from {
+      opacity: 0;
+      transform: rotate(32deg) scale(0.72);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes lotus-right-bloom {
+    from {
+      opacity: 0;
+      transform: scaleX(-1) rotate(32deg) scale(0.72);
+    }
+    to {
+      opacity: 1;
+      transform: scaleX(-1) rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes lotus-mark-reveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+    to {
+      opacity: 0.85;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+</style>
+
+<script>
+  const root = document.documentElement
+  const preloader = document.getElementById('lotus-preloader')
+
+  let supportsDisplayTransition: boolean | undefined
+  function canTransitionDisplay(): boolean {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition
+    if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+      return false
+    }
+    const probe = document.createElement('div')
+    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;'
+    document.body.appendChild(probe)
+    getComputedStyle(probe).display
+    probe.style.display = 'none'
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block'
+    probe.remove()
+    return supportsDisplayTransition
+  }
+
+  function clearImmediately() {
+    delete root.dataset.lotusPreloader
+    if (preloader) {
+      preloader.hidden = true
+      preloader.remove()
+    }
+  }
+
+  // Ensure bfcache restorations never leave a curtain visible
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) clearImmediately()
+  })
+
+  if (preloader && root.dataset.lotusPreloader === 'active') {
+    preloader.hidden = false
+
+    const dismiss = async () => {
+      if (!preloader.isConnected) return
+
+      // Switch to 'dissolving' so hero [data-enter] unpauses in sync with the 340ms fade
+      root.dataset.lotusPreloader = 'dissolving'
+      window.dispatchEvent(new CustomEvent('dct:preloader-dissolve'))
+
+      if (canTransitionDisplay()) {
+        preloader.hidden = true
+      } else {
+        preloader.setAttribute('data-closing', '')
+      }
+
+      const animations = preloader.getAnimations()
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((resolve) => setTimeout(resolve, 900)),
+        ])
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 360))
+      }
+
+      preloader.removeAttribute('data-closing')
+      delete root.dataset.lotusPreloader
+      preloader.hidden = true
+      preloader.remove()
+    }
+
+    // Crisp ~1.15s bloom (820-980ms petal unfold + brief settle, then 340ms fade into hero)
+    window.setTimeout(dismiss, 1020)
+  } else if (preloader) {
+    preloader.remove()
+  }
+</script>

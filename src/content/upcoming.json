@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ai-digital",
+    "order": 1,
+    "title": "AI & Digital Transformation",
+    "items": [
+      "AI For Banking Leaders",
+      "AI in HR for Banking Leaders",
+      "Critical Thinking and AI in Decision Making",
+      "Digital Transformation and AI in Banking",
+      "Digital Transformation and AI – Insotech"
+    ]
+  },
+  {
+    "id": "cybersecurity",
+    "order": 2,
+    "title": "Cybersecurity & Resilience",
+    "items": [
+      "Managing Cybersecurity and Cyber Resilience in Banking",
+      "Innovative Products in Managing Catastrophe Risk"
+    ]
+  },
+  {
+    "id": "leadership",
+    "order": 3,
+    "title": "Leadership & Management",
+    "items": [
+      "Agile Leadership for the Digital Future",
+      "Strategic Leadership & Digital Transformation for Banking Leaders",
+      "Effective Communication"
+    ]
+  },
+  {
+    "id": "corporate-functions",
+    "order": 4,
+    "title": "Corporate Functions & Future Skills",
+    "items": [
+      "Building a Digital Mindset in Finance",
+      "Building a Digital Mindset in HR",
+      "Operational Excellence Through Behaviour & Mindset"
+    ]
+  },
+  {
+    "id": "specialized",
+    "order": 5,
+    "title": "Specialized Industry Programs",
+    "items": [
+      "Early-Stage Financing Training",
+      "Project Financier Training Program"
+    ]
+  }
+]

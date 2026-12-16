@@ -1,0 +1,60 @@
+---
+import Photo from './Photo.astro'
+
+interface Props {
+  images: [string, string][]
+}
+
+const { images } = Astro.props
+const total = images.length
+---
+<div class="photo-slider" data-photo-slider>
+  <div class="photo-track">
+    {images.map(([p, alt]) => <Photo class="photo-slide" path={p} w={1200} alt={alt} />)}
+  </div>
+  {total > 1 && (
+    <>
+      <button type="button" class="slider-nav slider-prev" aria-label="Previous photo" style="display:none">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M12.5 4l-6 6 6 6" />
+        </svg>
+      </button>
+      <button type="button" class="slider-nav slider-next" aria-label="Next photo">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M7.5 4l6 6-6 6" />
+        </svg>
+      </button>
+    </>
+  )}
+</div>
+
+<script>
+  const initPhotoSlider = (root: Element) => {
+    const track = root.querySelector<HTMLElement>('.photo-track')
+    if (!track) return
+    const prev = root.querySelector<HTMLButtonElement>('.slider-prev')
+    const next = root.querySelector<HTMLButtonElement>('.slider-next')
+    const total = track.children.length
+    if (total < 2) return
+
+    const check = () => {
+      if (track.clientWidth === 0) return
+      const atStart = track.scrollLeft <= 1
+      const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1
+      if (prev) prev.style.display = atStart ? 'none' : ''
+      if (next) next.style.display = atEnd ? 'none' : ''
+    }
+
+    const go = (dir: number) => {
+      track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' })
+    }
+
+    prev?.addEventListener('click', () => go(-1))
+    next?.addEventListener('click', () => go(1))
+    track.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    check()
+  }
+
+  document.querySelectorAll('[data-photo-slider]').forEach(initPhotoSlider)
+</script>

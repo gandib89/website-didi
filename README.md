@@ -1,72 +1,31 @@
 # DCT Bangkok website
 
-Static website for Dee Corporate Consulting and Training, served by GitHub Pages at www.dctbangkok.com (see `CNAME`).
-There is no build step: edit the files and push.
-
-## Folder map
+Static site built with Astro and TypeScript, using Astro Content Collections (`src/content/`) validated by shared Zod schemas (`src/content/schemas.ts`).
 
 ```
-index.html              All page content (HTML only)
-css/
-  base.css              Brand colors (CSS variables), reset, shared headings
-  layout.css            Header, navigation menu, page switching, footer
-  components.css        Pieces reused on several pages (panel, program block, photo grid, utilities)
-  pages/                One stylesheet per page: home, about, programs, testimonials,
-                        partnerships, tours, contact, blogs
-js/
-  navigation.js         Shows one page at a time based on the URL (#about, #programs, ...)
-  program-tabs.js       Completed / Upcoming tabs on the Programs page
-  contact-form.js       Sends the contact form to Formspree
-assets/                 Images and logos
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # runs astro check && astro build to dist/
+npm run preview  # preview the static build locally
 ```
 
-## How the pages work
+Pages: `/`, `/about`, `/programmes`, `/testimonials`, `/partners`, `/tours`, `/insights`, `/contact`, and `/404`.
 
-`index.html` contains every page as `<div class="page" data-page="NAME">`.
-The URL hash chooses which one is visible, for example `www.dctbangkok.com/#programs`.
-Each page starts with a banner comment such as `<!-- ===== PAGE: Programs (#programs) ===== -->`, so search for `PAGE:` to jump between them.
+- Editable content lives in `src/content/` (`programmes/*.json`, `insights/*.md`, `testimonials.json`, `upcoming.json`, `partners.json`, `briefs.json`, and `site.json`), validated by `src/content/schemas.ts` and `src/content.config.ts`.
+- Shared media helpers (`ORIGIN`, `resized()`) live in `src/lib/media.ts`, navigation in `src/lib/nav.ts`, and site settings loader in `src/lib/site.ts`.
+- Photos are loaded from dctbangkok.com through the wsrv.nl resizer (the originals are several MB each).
+  Host resized copies yourself and change `resized()` in `src/lib/media.ts` to drop that dependency.
+- The enquiry form opens the visitor's email app; connect it to a form service for direct submissions.
 
-To link to a page from anywhere, use `<a href="#contact">...</a>`.
+## quiet-site skill
 
-## Preview locally
+`plugin/` packages this site's look and feel as a Claude Code skill (`quiet-site`) for building new sites: same layout, spacing and motion, with a per-site palette and fonts.
 
 ```
-python3 -m http.server 8000
+claude plugin marketplace add <path to this repo>/plugin
+claude plugin install quiet-site@quiet-site
 ```
 
-Then open http://localhost:8000. Opening `index.html` directly in a browser also works.
+Installed copies are snapshots: after editing `plugin/`, bump `version` in both `.claude-plugin/*.json` files, then run `claude plugin marketplace update quiet-site` and `claude plugin update quiet-site@quiet-site`.
 
-## Common edits
-
-### Add a completed program
-
-1. Put the photos in a new folder, for example `assets/My_New_Program/`.
-2. In `index.html`, search for `Program:` and copy one whole block: the `<!-- ---- Program: ... ---- -->` comment, the `<div class="program-category">` and the `Photos` grid after it.
-3. Paste it at the top of the Completed tab (newest first), then change the comment, title, text and image paths.
-
-### Change the upcoming programs list
-
-Search for `program-tab-upcoming` and edit the bullet lists inside it.
-
-### Add a testimonial
-
-Search for `Session:` to find the training session, copy one `<!-- Testimonial: ... -->` block inside its `testimonials-grid`, and change the initials, name, role and quote.
-For a new session, copy a whole `<!-- ---- Session: ... ---- -->` block.
-
-### Add a partner
-
-Put the logo in `assets/partner_logos/`, then copy one `<!-- Partner: ... -->` block on the Partnerships page.
-
-### Add a trusted-institution logo
-
-Put the logo in `assets/trusted_logos/`, then copy one `<div class="trusted-logo-item">` line in the right category on the Home page.
-
-### Add a new page
-
-1. Add `<div class="page" data-page="NAME">...</div>` to `index.html`.
-2. Add a menu link: `<li><a href="#NAME" data-page="NAME" class="nav-link">Title</a></li>`.
-3. If it needs its own styles, create `css/pages/NAME.css` and add a `<link>` for it in the `<head>`.
-
-### Change brand colors
-
-Edit the variables at the top of `css/base.css` (for example `--color-primary`). Every page picks up the change.
+The plugin also connects the [designs.here](https://designs.here/designs/) MCP server (free designs). For Pro designs, add your key once: `claude mcp add --transport http designs-here-pro https://api.designs.here/mcp --header "Authorization: Bearer <key>"`. The designs.here licence allows use in your own and client sites, but not giving the designs away as a kit, so keep this plugin private.

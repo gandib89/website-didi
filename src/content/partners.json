@@ -1,0 +1,42 @@
+[
+  {
+    "id": "gnc",
+    "order": 1,
+    "name": "Global Nexus Consulting",
+    "role": "Strategic Consulting Partner (Thailand)",
+    "logo": "partner_logos/gnc.png",
+    "text": "Global Nexus Consulting (GNC) is a Bangkok-based strategic consulting firm helping SMEs achieve sustainable growth through operational excellence, market entry, business strategy, and organizational development. Together, GNC and DCT Bangkok combine strategic consulting with executive learning to support organizations in building stronger, future-ready businesses."
+  },
+  {
+    "id": "sourcecode",
+    "order": 2,
+    "name": "Source Code Pvt. Ltd.",
+    "role": "Financial Technology Partner (Nepal)",
+    "logo": "partner_logos/sourcecode.png",
+    "text": "Source Code Pvt. Ltd. is one of Nepal's leading Financial Technology (FinTech) companies, delivering innovative digital solutions for banks, financial institutions, and capital markets. Together with DCT Bangkok, the partnership combines cutting-edge financial technology with executive learning, leadership development, and digital transformation to help organizations accelerate innovation and business growth."
+  },
+  {
+    "id": "sealinks",
+    "order": 3,
+    "name": "Sealinks Holidays",
+    "role": "Official Travel Partner (Nepal)",
+    "logo": "sealinks-logo.png",
+    "text": "Sealinks Holidays is DCT Bangkok's official travel partner, providing seamless travel and visa services for our international training programmes. From flights and transportation to visa assistance and travel coordination, Sealinks helps ensure a smooth and hassle-free experience for all participants."
+  },
+  {
+    "id": "hacktech",
+    "order": 4,
+    "name": "HackTech",
+    "role": "Cybersecurity & Digital Transformation Partner (Bahrain)",
+    "logo": "partner_logos/hacktech.png",
+    "text": "HackTech is a cybersecurity and technology consulting company specializing in cyber resilience, security advisory, digital transformation, and technical security services. Through our strategic partnership, DCT Bangkok and HackTech jointly deliver executive programmes in cybersecurity, AI, digital transformation, and leadership across South Asia, Southeast Asia, and the Middle East."
+  },
+  {
+    "id": "samriddhi",
+    "order": 5,
+    "name": "Samriddhi Law Pvt. Ltd.",
+    "role": "Legal & Corporate Advisory Partner (Nepal)",
+    "logo": "partner_logos/samriddhi.png",
+    "text": "Samriddhi Law Pvt. Ltd. is a leading Nepalese law firm specializing in banking and finance, corporate and commercial law, mergers and acquisitions, infrastructure, intellectual property, and regulatory compliance. Together with DCT Bangkok, the firm has successfully co-delivered executive programmes, combining legal expertise with leadership development and organizational capability building."
+  }
+]

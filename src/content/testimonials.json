@@ -1,0 +1,159 @@
+[
+  {
+    "id": "dt1",
+    "order": 1,
+    "session": "Digital Transformation in Banking",
+    "where": "Bangkok · Four days",
+    "note": "Classroom days and a visit to the Bank of Thailand Learning Center",
+    "photos": [
+      {
+        "path": "IMG_6253.jpeg",
+        "alt": "Bankers in a classroom session in Bangkok"
+      },
+      {
+        "path": "IMG_6415.jpeg",
+        "alt": "A guided tour inside the Bank of Thailand Learning Center"
+      }
+    ],
+    "voices": [
+      {
+        "initials": "TP",
+        "name": "Tul Jung Pandey",
+        "role": "Senior Manager, NIMB Limited",
+        "summary": true,
+        "text": "Tul Jung Pandey shared that the training program was fruitful. His feedback reflects a positive learning experience and indicates satisfaction with how the program was conducted."
+      },
+      {
+        "initials": "BM",
+        "name": "Bimal Mahat",
+        "role": "Manager, Siddhartha Bank Limited",
+        "summary": true,
+        "text": "Bimal Mahat described the training program as excellent overall. His feedback reflects a strong and positive experience with both the training and its organization."
+      },
+      {
+        "initials": "SP",
+        "name": "Sanjiv Poudel",
+        "role": "CFO, Muktinath Bikas Bank",
+        "summary": true,
+        "text": "Sanjiv Poudel provided positive feedback on the program, indicating a good overall experience. His response reflects satisfaction with the training and DCT's execution."
+      },
+      {
+        "initials": "KR",
+        "name": "Kamlesh Ratna Konajo",
+        "role": "Senior Manager, Prime Commercial Bank",
+        "summary": true,
+        "text": "Kamlesh Ratna Konajo described the training as a good experience. His feedback reflects overall satisfaction with the program and DCT's management."
+      }
+    ]
+  },
+  {
+    "id": "dt2",
+    "order": 2,
+    "session": "Digital Transformation in Banking II",
+    "where": "Bangkok · Second cohort",
+    "note": "Bankers from seven Nepali banks, with AI and open banking sessions",
+    "photos": [
+      {
+        "path": "Digital_banking_II/IMG_8573.jpeg",
+        "alt": "A session on artificial intelligence in banking"
+      },
+      {
+        "path": "Digital_banking_II/IMG_8523.jpeg",
+        "alt": "The second cohort at the Bank of Thailand Learning Center"
+      }
+    ],
+    "voices": [
+      {
+        "initials": "PB",
+        "name": "Prem Bahadur Basnet",
+        "role": "Global IME Bank",
+        "text": "Exciting and highly relevant training with strong real-world banking insights. AI and Open Banking stood out, with excellent delivery and overall experience by DCT."
+      },
+      {
+        "initials": "PN",
+        "name": "Pawan Niroula",
+        "role": "Global IME Bank",
+        "text": "Enriching and insightful program with strong takeaways on AI, open banking, and digital transformation. Well-aligned, professionally delivered by DCT, and highly recommendable."
+      },
+      {
+        "initials": "AS",
+        "name": "Ashish Shrestha",
+        "role": "Nepal Investment Mega Bank",
+        "text": "Informative and practical training with strong real-world application. AI session stood out, with engaging delivery and excellent experience by DCT."
+      },
+      {
+        "initials": "PT",
+        "name": "Paras Mani Thapaliya",
+        "role": "Mahalaxmi Bikas Bank",
+        "text": "Excellent program with relevant content and valuable learning. Engaging sessions, great experience, and highly recommended DCT for future programs."
+      }
+    ]
+  },
+  {
+    "id": "digital-mindset",
+    "order": 3,
+    "session": "Building a Digital Mindset in Corporate Functions",
+    "where": "Kathmandu · One day",
+    "note": "Five banks and one insurer, with Samriddhi Law",
+    "photos": [
+      {
+        "path": "Digital_mindset_corp_func/Image%202.jpeg",
+        "alt": "Round-table groups during the Kathmandu workshop"
+      },
+      {
+        "path": "Digital_mindset_corp_func/Image%2016.jpeg",
+        "alt": "Workshop participants in Kathmandu"
+      }
+    ],
+    "voices": [
+      {
+        "initials": "GA",
+        "name": "Govinda Aryal",
+        "role": "Officer, Machhapuchchhre Bank Limited",
+        "text": "The programme was truly excellent and gave me a more profound understanding of digital thinking. The most valuable insights for me were value creation, building a customer-centric organization, and understanding how to navigate confusion and distractions. The Agile Framework is something I intend to implement in my work."
+      },
+      {
+        "initials": "RL",
+        "name": "Ronisha Luitel",
+        "role": "",
+        "text": "It was an excellent and highly motivating programme. It encouraged me to leave behind traditional ways of working and embrace technology to work more systematically and efficiently. It also built my confidence and changed the way I view organizational transformation."
+      },
+      {
+        "initials": "PS",
+        "name": "Pancha Laxmi Shrestha",
+        "role": "Senior Officer, Global IME Bank Ltd.",
+        "text": "This was a very fruitful programme on a highly relevant topic. It gave me insight into identifying the need for digitalization in my work area. I am most likely to implement Design Thinking because it covers everything from identifying the need for digitalization to testing and implementation."
+      },
+      {
+        "initials": "DM",
+        "name": "Dipak Kumar Mandal",
+        "role": "Officer, Nepal Investment Mega Bank Ltd.",
+        "text": "The programme reinforced the importance of innovation and experimenting with new ideas in corporate functions. It helped me realize that many manual processes in Credit Administration can be transformed digitally, and I will recommend implementing digital solutions within my department."
+      },
+      {
+        "initials": "GR",
+        "name": "Gaurav Rijal",
+        "role": "Supervisor, Kumari Bank Limited",
+        "text": "The session was top-notch and highly motivating. It built my confidence, changed the way I work by encouraging the adoption of technology, and showed me how to create value through my work. The trainer highly motivated us to leave behind traditional ways of working and embrace modern technology."
+      },
+      {
+        "initials": "LB",
+        "name": "Luniva Bhuju",
+        "role": "Officer, Global IME Bank",
+        "text": "This programme was an eye-opener. It helped me understand that a digital mindset is far beyond using technology—it is about value creation through systems thinking and agile methodology. I will adopt a growth mindset, use agile methodology to enhance my capabilities, and treat failures as opportunities to learn."
+      },
+      {
+        "initials": "JP",
+        "name": "Jona Pokhrel",
+        "role": "Supervisor, Kumari Bank Ltd.",
+        "text": "The training was very interactive and full of practical examples. It made me realize that we should start thinking about how to simplify our daily work by transforming manual processes into digital functions. It also reinforced the importance of continuously updating our digital knowledge to stay relevant."
+      },
+      {
+        "initials": "TK",
+        "name": "Tika Ram Khadka",
+        "role": "",
+        "text": "A digital mindset is fundamentally about using data and technology to reduce friction for the customer and deliver value. This programme demonstrated that digital transformation is a mindset rather than a toolset, helping shift traditional thinking toward digital thinking backed by agility, experimentation, and customer-centric value delivery."
+      }
+    ]
+  }
+]
