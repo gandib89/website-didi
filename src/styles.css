@@ -342,3 +342,17 @@ footer{position:relative;background:var(--foot-bg);color:var(--on-dark-muted);pa
   .nav ul a{display:block;padding:14px 0;font-size:1.375rem;color:var(--ink);border-bottom:1px solid var(--line)}
 }
 .hero-stage h1{max-width:28ch}
+
+/* entries that have no photos yet */
+.lead-prog.no-photo{grid-template-columns:1fr}
+.no-photo .prog-body{contain:none;max-height:14rem}
+.no-photo .prog-body.open{max-height:none}
+.ch-body.no-photo .ch-quotes{grid-column:1/-1}
+.md-av{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--surface);font-weight:600}
+.home-prog{margin-top:48px}
+.home-prog p{margin-top:16px}
+.tour-plain{display:grid;gap:24px;justify-items:start}
+.tour-plain ul{margin:0;padding-left:1.2em;display:grid;gap:10px}
+.form-status:empty{display:none}
+.ch-long .ch-quotes+.ch-quotes{margin-top:24px}
+@media (max-width:900px){.f-top>div{grid-column:1/-1}.f-top .brand{white-space:normal}}

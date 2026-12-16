@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import PageHead from '../components/PageHead.astro'
+import { PHOTOS } from '../lib/media'
 import Photo from '../components/Photo.astro'
 
 const insightEntries = (await getCollection('insights', ({ data }) => data.published)).sort(
@@ -21,11 +22,7 @@ const briefs = (await getCollection('briefs'))
   <PageHead
     crumb="Blogs"
     title="Our Blogs"
-    photos={[
-      ['Digital_banking_sanima/IMG_9423%202.JPEG', 'A full classroom at a Bangkok programme'],
-      ['AI_banking_siddhartha/IMG_5202.JPG', 'AI in banking programme group in front of the screen'],
-      ['Digital_banking_II/IMG_8573.jpeg', 'A session in a Bangkok training room'],
-    ]}
+    photos={[PHOTOS.flipchart, PHOTOS.room, PHOTOS.sharing]}
   />
   <section aria-labelledby="post-h">
     <div class="wrap">

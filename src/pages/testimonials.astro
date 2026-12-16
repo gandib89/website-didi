@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import PageHead from '../components/PageHead.astro'
+import { PHOTOS } from '../lib/media'
 import Photo from '../components/Photo.astro'
 import { getSiteSettings } from '../lib/site'
 import type { Voice } from '../content/schemas'
@@ -25,11 +26,7 @@ const renderVoices = (vs: Voice[]) => vs
     crumb="Testimonials"
     title="What Bankers from Nepal Said after DCT Training"
     lede="16 participants from 8 banks, across three programmes in Bangkok and Kathmandu, in their own words."
-    photos={[
-      ['Digital_banking_II/IMG_8506.jpeg', 'Second cohort participants during the Bangkok digital banking programme'],
-      ['IMG_6432.jpeg', 'The first cohort outside the Bank of Thailand Learning Center'],
-      ['Digital_mindset_corp_func/Image%2012.jpeg', 'Participants collaborating at the Kathmandu digital mindset workshop'],
-    ]}
+    photos={[PHOTOS.opening, PHOTOS.sharing, PHOTOS.discussion]}
   />
 
   {chapters.map((c, n) => {
@@ -55,7 +52,7 @@ const renderVoices = (vs: Voice[]) => vs
                     : <blockquote><p>“{v.text}”</p></blockquote>}
                   <div class="who">
                     {logo
-                      ? <Photo class="av logo" path={logo.path} w={120} alt="" />
+                      ? <Photo class="av logo" path={logo.path} alt="" />
                       : <span class="av" aria-hidden="true">{v.initials}</span>}
                     <div><b>{v.name}</b>{v.role && <span>{v.role}</span>}</div>
                   </div>
@@ -63,13 +60,15 @@ const renderVoices = (vs: Voice[]) => vs
               )
             })}
           </ul>
+          {c.photos.length > 0 && (
           <div class="ch-pics">
             {c.photos.map((ph, i) => (
               <figure class="photo" {...(n === 0 && i === 0 ? { 'data-moment': 'picture-develops', 'data-moment-opts': '{"look":"film"}' } : {})}>
-                <Photo path={ph.path} w={900} alt={ph.alt} />
+                <Photo path={ph.path} alt={ph.alt} />
               </figure>
             ))}
           </div>
+          )}
           <ul class="ch-quotes">
             {groups[1].map((v) => {
               const logo = logoFor(v.role)
@@ -80,7 +79,7 @@ const renderVoices = (vs: Voice[]) => vs
                     : <blockquote><p>“{v.text}”</p></blockquote>}
                   <div class="who">
                     {logo
-                      ? <Photo class="av logo" path={logo.path} w={120} alt="" />
+                      ? <Photo class="av logo" path={logo.path} alt="" />
                       : <span class="av" aria-hidden="true">{v.initials}</span>}
                     <div><b>{v.name}</b>{v.role && <span>{v.role}</span>}</div>
                   </div>
@@ -98,14 +97,16 @@ const renderVoices = (vs: Voice[]) => vs
             <h2 id={id}>{c.session}</h2>
             <p class="muted sm">{c.note}</p>
           </div>
-          <div class="ch-body">
+          <div class:list={["ch-body", { "no-photo": c.photos.length === 0 }]}>
+            {c.photos.length > 0 && (
             <div class="ch-pics">
               {c.photos.map((ph, i) => (
                 <figure class="photo" {...(n === 0 && i === 0 ? { 'data-moment': 'picture-develops', 'data-moment-opts': '{"look":"film"}' } : {})}>
-                  <Photo path={ph.path} w={900} alt={ph.alt} />
+                  <Photo path={ph.path} alt={ph.alt} />
                 </figure>
               ))}
             </div>
+            )}
             <ul class="ch-quotes">
               {groups[0].map((v) => {
                 const logo = logoFor(v.role)
@@ -116,7 +117,7 @@ const renderVoices = (vs: Voice[]) => vs
                       : <blockquote><p>“{v.text}”</p></blockquote>}
                     <div class="who">
                       {logo
-                        ? <Photo class="av logo" path={logo.path} w={120} alt="" />
+                        ? <Photo class="av logo" path={logo.path} alt="" />
                         : <span class="av" aria-hidden="true">{v.initials}</span>}
                       <div><b>{v.name}</b>{v.role && <span>{v.role}</span>}</div>
                     </div>
@@ -130,5 +131,5 @@ const renderVoices = (vs: Voice[]) => vs
     )
   })}
 
-  <script slot="head" is:inline type="module" src="/assets/moments/moments.js"></script>
+  {chapters.some((c) => c.photos.length > 0) && <script slot="head" is:inline type="module" src="/assets/moments/moments.js"></script>}
 </BaseLayout>

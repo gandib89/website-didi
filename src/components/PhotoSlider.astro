@@ -10,7 +10,7 @@ const total = images.length
 ---
 <div class="photo-slider" data-photo-slider>
   <div class="photo-track">
-    {images.map(([p, alt]) => <Photo class="photo-slide" path={p} w={1200} alt={alt} />)}
+    {images.map(([p, alt]) => <Photo class="photo-slide" path={p} alt={alt} />)}
   </div>
   {total > 1 && (
     <>

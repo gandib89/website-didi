@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import PageHead from '../components/PageHead.astro'
+import { PHOTOS } from '../lib/media'
 import Photo from '../components/Photo.astro'
 
 const VALUES: [string, string][] = [
@@ -16,11 +17,7 @@ const VALUES: [string, string][] = [
   <PageHead
     crumb="About Us"
     title="About Dee Corporate Consulting and Training"
-    photos={[
-      ['Leadership_kumari/IMG_4709%202.jpeg', 'A leadership workshop in progress'],
-      ['Leadership_kumari/IMG_4738%202.jpeg', 'Programme participants together in front of the session screen'],
-      ['AI_banking_siddhartha/IMG_4610.jpeg', 'DCT with a partner bank at a programme'],
-    ]}
+    photos={[PHOTOS.sharing, PHOTOS.group, PHOTOS.tableTalk]}
   />
 
   <section aria-labelledby="story-h">
@@ -29,11 +26,11 @@ const VALUES: [string, string][] = [
         <h2 id="story-h">Mission</h2>
         <p class="lede">To empower forward-thinking organizations through transformative corporate consulting and training experiences in Thailand. Founded by a former executive from a globally recognized corporation, a next-generation leader from the tech world, and an expert in business setup in Thailand, we bring together deep industry expertise and innovative strategies. Our mission is to deliver hands-on, individually tailored training programs that elevate leadership, sharpen performance, and drive sustainable growth in a globalized world.</p>
         <div class="md">
-          <Photo path="Website%202.png" w={200} alt="Team Training" />
+          <span class="md-av" aria-hidden="true">SA</span>
           <div><b>Sophiya Acharya</b><span class="muted sm">Managing Director</span></div>
         </div>
       </div>
-      <div class="photo" style="aspect-ratio:4/3"><Photo path="image%20office.png" alt="Our Office" /></div>
+      <div class="photo" style="aspect-ratio:4/3"><Photo path={PHOTOS.opening[0]} alt={PHOTOS.opening[1]} /></div>
     </div>
   </section>
 

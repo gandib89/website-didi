@@ -1,37 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import PageHead from '../components/PageHead.astro'
-import Photo from '../components/Photo.astro'
+import { PHOTOS } from '../lib/media'
 import { getSiteSettings } from '../lib/site'
 
-const { cta, tourFeatures, tourPhotos } = await getSiteSettings()
+const { cta, tourFeatures } = await getSiteSettings()
 
-const HERO_PHOTOS: [string, string][] = [
-  ['Leadership_kumari/IMG_4714%202.jpeg', 'Participants looking at Thai art'],
-  ['Infrastructure_Project_Financing/IMG_6282%202.jpeg', 'Participants on a site visit in Thailand'],
-  ['IMG_6320.jpeg', 'Programme group on an outing'],
-]
 ---
 <BaseLayout>
   <PageHead
     crumb="Tours & Experience"
     title="Training and Cultural Tours in Thailand"
     lede="We deliver corporate consulting and training in Thailand and pair it with cultural tours. The tours give your team time together away from the training room, and a change of scene that helps people see their work differently."
-    photos={HERO_PHOTOS}
+    photos={[PHOTOS.discussion, PHOTOS.group, PHOTOS.tableTalk]}
   />
   <section aria-label="Tours & Experience">
     <div class="wrap">
-      <div class="tour-stage" style="margin-top:0">
-        <Photo path="tours_new/tour1.jpeg" alt="Tour Experience 1" />
-        <div class="tour-card">
+      <div class="tour-plain">
           <ul style="margin-top:0">
             {tourFeatures.map((f) => <li>{f}</li>)}
           </ul>
           <a class="btn" href="/contact">{cta}</a>
-        </div>
-      </div>
-      <div class="tour-row">
-        {tourPhotos.map((ph) => <div class="photo"><Photo path={ph.path} alt={ph.alt} /></div>)}
       </div>
     </div>
   </section>

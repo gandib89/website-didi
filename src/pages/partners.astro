@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import PageHead from '../components/PageHead.astro'
+import { PHOTOS } from '../lib/media'
 import Photo from '../components/Photo.astro'
 
 const partners = (await getCollection('partners'))
@@ -12,18 +13,14 @@ const partners = (await getCollection('partners'))
   <PageHead
     crumb="Partnerships"
     title="Our Partners"
-    photos={[
-      ['AI_banking_siddhartha/IMG_5152.JPG', 'The stage of an AI in banking programme'],
-      ['Digital_banking_II/IMG_8523.jpeg', 'Participants and speakers at a digital transformation programme'],
-      ['IMG_6255.jpeg', 'Participants talking between sessions'],
-    ]}
+    photos={[PHOTOS.trainer, PHOTOS.group, PHOTOS.sharing]}
   />
   <section class="partners" aria-label="Our Partners">
     <div class="wrap">
       <div class="p-grid" style="margin-top:0">
         {partners.map((p) => (
           <div class="partner">
-            <Photo path={p.logo} w={300} alt={p.name} />
+            <Photo path={p.logo} alt={p.name} />
             <span class="role">{p.role}</span>
             <h3>{p.name}</h3>
             <p>{p.text}</p>

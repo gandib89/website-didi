@@ -19,8 +19,8 @@ const [a, main, b] = photos
     <slot />
   </div>
   <div class="wrap stage">
-    <div class="photo side"><Photo path={a[0]} w={800} loading="eager" alt={a[1]} /></div>
+    <div class="photo side"><Photo path={a[0]} loading="eager" alt={a[1]} /></div>
     <div class="photo"><Photo path={main[0]} loading="eager" fetchpriority="high" alt={main[1]} /></div>
-    <div class="photo side"><Photo path={b[0]} w={800} loading="eager" alt={b[1]} /></div>
+    <div class="photo side"><Photo path={b[0]} loading="eager" alt={b[1]} /></div>
   </div>
 </section>

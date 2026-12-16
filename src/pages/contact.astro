@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import PageHead from '../components/PageHead.astro'
+import { PHOTOS } from '../lib/media'
 import { getSiteSettings } from '../lib/site'
 
 const { contact } = await getSiteSettings()
@@ -10,11 +11,7 @@ const { contact } = await getSiteSettings()
     crumb="Contact Us"
     title="Let's Build Something Great Together"
     lede="Contact us to book your training experience"
-    photos={[
-      ['Leadership_kumari/IMG_4773.jpeg', 'A leadership classroom session'],
-      ['Infrastructure_Project_Financing/f8497358-5d69-4d09-86f1-1bcf4c0926a9.JPG', 'Infrastructure financing programme group'],
-      ['Digital_banking_sanima/IMG_9425.jpeg', 'A digital banking session'],
-    ]}
+    photos={[PHOTOS.tableTalk, PHOTOS.trainer, PHOTOS.discussion]}
   />
   <section aria-label="Contact Us">
     <div class="wrap split" style="align-items:start">
@@ -27,26 +24,27 @@ const { contact } = await getSiteSettings()
         </ul>
       </div>
 
-      <form class="form" novalidate data-enquiry-form data-email={contact.email}>
+      <form class="form" novalidate action="https://formspree.io/f/mvgbzdyy" method="POST" data-enquiry-form data-email={contact.email}>
         <label class="field">Name *<input name="name" autocomplete="name" required placeholder="Your full name" aria-invalid="false" /><span class="err"></span></label>
         <label class="field">Company *<input name="company" autocomplete="organization" required placeholder="Your company name" aria-invalid="false" /><span class="err"></span></label>
         <label class="field">Email Address *<input name="email" type="email" autocomplete="email" required placeholder="your.email@example.com" aria-invalid="false" /><span class="err"></span></label>
         <label class="field">Phone Number *<input name="phone" type="tel" autocomplete="tel" required placeholder="+1 (555) 123-4567" aria-invalid="false" /><span class="err"></span></label>
-        <label class="field full">Training Needs *<textarea name="needs" required placeholder="Describe your training requirements and objectives..." aria-invalid="false"></textarea><span class="err"></span></label>
+        <label class="field full">Training Needs *<textarea name="trainingNeeds" required placeholder="Describe your training requirements and objectives..." aria-invalid="false"></textarea><span class="err"></span></label>
         <label class="field full">Budget for Resource Preparation<input name="budget" placeholder="Amount in USD" /></label>
         <button class="btn" type="submit">Send Inquiry</button>
+        <p class="full form-status" role="status"></p>
       </form>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  const REQUIRED = ['name', 'company', 'email', 'phone', 'needs'] as const
+  const REQUIRED = ['name', 'company', 'email', 'phone', 'trainingNeeds'] as const
   type Field = (typeof REQUIRED)[number]
 
   const form = document.querySelector<HTMLFormElement>('[data-enquiry-form]')
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault()
       const d = Object.fromEntries(new FormData(form)) as Record<string, string>
       const next: Partial<Record<Field, string>> = {}
@@ -72,18 +70,27 @@ const { contact } = await getSiteSettings()
         return
       }
 
-      const body = `Name: ${d.name}\nCompany: ${d.company}\nEmail: ${d.email}\nPhone: ${d.phone}\nBudget: ${d.budget || 'Not given'}\n\nTraining needs:\n${d.needs}`
-      const email = form.dataset.email || ''
-      const params = new URLSearchParams({
-        view: 'cm',
-        fs: '1',
-        to: email,
-        su: `Training enquiry from ${d.company}`,
-        body,
-      })
-      const gmailUrl = `https://mail.google.com/mail/?${params.toString()}`
-      const win = window.open(gmailUrl, '_blank', 'noopener,noreferrer')
-      if (!win) window.location.href = gmailUrl
+      const email = form.dataset.email
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!
+      const status = form.querySelector<HTMLElement>('.form-status')!
+      btn.disabled = true
+      btn.textContent = 'Sending...'
+      status.textContent = ''
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(d),
+        })
+        if (!res.ok) throw new Error(String(res.status))
+        status.textContent = `Thank you! Your inquiry has been sent. If you do not hear from us within 24 hours, please email ${email}.`
+        form.reset()
+      } catch {
+        status.textContent = `Sorry, your inquiry could not be sent. Please email us at ${email}.`
+      } finally {
+        btn.disabled = false
+        btn.textContent = 'Send Inquiry'
+      }
     })
   }
 </script>

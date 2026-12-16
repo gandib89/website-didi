@@ -4,17 +4,24 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import LotusPreloader from '../components/LotusPreloader.astro'
 import Photo from '../components/Photo.astro'
 import Mosaic from '../components/Mosaic.astro'
-import Gallery from '../components/Gallery.astro'
+import { PHOTOS } from '../lib/media'
 import { navLabel } from '../lib/nav'
 import { getSiteSettings } from '../lib/site'
 
 const allProgrammes = (await getCollection('programmes'))
   .map((p) => p.data)
   .sort((a, b) => a.order - b.order)
-const HOME_PROGRAMMES = allProgrammes.filter((p) => p.featuredOnHome)
-const { logoGroups, highlights, mosaic } = await getSiteSettings()
+const featured = allProgrammes.find((p) => p.featuredOnHome) ?? allProgrammes[0]
+const { logoGroups, highlights } = await getSiteSettings()
 ---
 <BaseLayout>
+  <script is:inline slot="head">
+    // links to the previous single-page site, e.g. /#programs
+    (() => {
+      const to = { about: '/about', programs: '/programmes', testimonials: '/testimonials', partnerships: '/partners', tours: '/tours', contact: '/contact', blogs: '/insights' }[location.hash.slice(1)]
+      if (to) location.replace(to)
+    })()
+  </script>
   <script is:inline slot="head">
     (() => {
       try {
@@ -33,7 +40,7 @@ const { logoGroups, highlights, mosaic } = await getSiteSettings()
         <p>Tailor-made programmes that pair classroom sessions with visits to Thai institutions such as EGAT. 13 banks and insurers from Nepal have sent their teams.</p>
         <a class="btn" href="/contact">Plan your programme</a>
       </div>
-      <div class="photo sp-photo"><Photo path="hero_new.jpeg" loading="eager" fetchpriority="high" alt="DCT Bangkok training group" /></div>
+      <div class="photo sp-photo"><Photo path={PHOTOS.group[0]} loading="eager" fetchpriority="high" alt={PHOTOS.group[1]} /></div>
     </div>
   </section>
 
@@ -44,7 +51,7 @@ const { logoGroups, highlights, mosaic } = await getSiteSettings()
         <div class="logo-group">
           <h3>{group.title}</h3>
           <div class="logo-row">
-            {group.logos.map((logo) => <Photo path={logo.path} w={240} alt={logo.name} />)}
+            {group.logos.map((logo) => <Photo path={logo.path} alt={logo.name} />)}
           </div>
         </div>
       ))}
@@ -53,7 +60,7 @@ const { logoGroups, highlights, mosaic } = await getSiteSettings()
 
   <section class="why" aria-labelledby="why-h">
     <div class="wrap">
-      <div class="photo why-photo"><Photo path="Infrastructure_Project_Financing/IMG_6363.jpeg" alt="A classroom session on infrastructure project financing" /></div>
+      <div class="photo why-photo"><Photo path={PHOTOS.flipchart[0]} alt={PHOTOS.flipchart[1]} /></div>
       <div>
         <h2 id="why-h">Key Highlights</h2>
         <dl class="why-list">
@@ -69,22 +76,19 @@ const { logoGroups, highlights, mosaic } = await getSiteSettings()
         <h2 id="recent-h">Our Programs</h2>
         <a class="link" href="/programmes">{navLabel('/programmes')} →</a>
       </div>
-      <div class="prog-grid">
-        {HOME_PROGRAMMES.map((p) => (
-          <button type="button" class="prog" data-open-gallery={p.id}>
-            <div class="photo"><Photo path={p.cover} alt="" /></div>
-            <h3>{p.title}</h3>
-          </button>
-        ))}
+      <div class="split home-prog">
+        <div class="photo"><Photo path={PHOTOS.trainer[0]} alt={PHOTOS.trainer[1]} /></div>
+        <div>
+          <h3>{featured.title}</h3>
+          <p class="muted">{featured.paras[0]}</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="wall" aria-label="Photos">
     <div class="wrap">
-      <Mosaic photos={mosaic.map((m) => [m.path, m.alt] as [string, string])} />
+      <Mosaic photos={[PHOTOS.room, PHOTOS.opening, PHOTOS.tableTalk, PHOTOS.discussion, PHOTOS.sharing]} />
     </div>
   </section>
-
-  <Gallery programmes={HOME_PROGRAMMES} />
 </BaseLayout>
