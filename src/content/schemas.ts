@@ -11,7 +11,8 @@ export const programmeSchema = z.object({
   featuredOnHome: z.boolean().default(false),
   title: z.string().min(1),
   paras: z.array(z.string().min(1)).min(1),
-  photos: z.array(z.string().min(1)).default([]),
+  cover: z.string().min(1),
+  photos: z.array(z.string().min(1)).min(1),
 })
 
 export const insightSchema = z.object({
@@ -47,7 +48,7 @@ export const testimonialChapterSchema = z.object({
   session: z.string().min(1),
   where: z.string().min(1),
   note: z.string().min(1),
-  photos: z.array(photoItemSchema).default([]),
+  photos: z.array(photoItemSchema).min(1),
   voices: z.array(voiceSchema).min(1),
 })
 
@@ -97,7 +98,9 @@ export const siteSettingsSchema = z.object({
   }),
   logoGroups: z.array(logoGroupSchema).min(1),
   highlights: z.array(highlightSchema).min(1),
+  mosaic: z.array(photoItemSchema).min(1),
   tourFeatures: z.array(z.string().min(1)).min(1),
+  tourPhotos: z.array(photoItemSchema).min(1),
 })
 
 export type PhotoItem = z.infer<typeof photoItemSchema>

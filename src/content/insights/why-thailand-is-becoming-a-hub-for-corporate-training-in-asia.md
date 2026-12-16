@@ -7,6 +7,9 @@ bylineOrg: "Dee Corporate Consulting and Training Bangkok"
 description: "Why Bangkok and Thailand are emerging as Asia's premier hub for corporate training in banking, finance, insurance, and digital transformation."
 published: true
 order: 1
+inlinePhoto:
+  path: "Digital_banking_II/IMG_8518.jpeg"
+  alt: "A DCT Bangkok training room during a digital banking programme"
 ---
 In recent years, Thailand has emerged as more than just a tourist destination. Beyond its rich culture, thriving economy, and global connectivity, the country is fast becoming a hub for corporate training in Asia. For multinational companies, regional banks, and growing organizations across the continent, Bangkok, Thailand now serves as a strategic center for leadership development, finance training, insurance training, and digital transformation programs.
 
@@ -17,6 +20,8 @@ Thailand's geographic position makes it a natural meeting point for Asian busine
 ### World-Class Facilities and Infrastructure
 
 Bangkok offers state-of-the-art training venues, modern co-working spaces, and fully equipped conference centers that rival those in more expensive cities. Coupled with high-quality hospitality and accommodation options, Thailand provides the right environment for immersive training programs. For corporate clients, this balance of cost-effectiveness and quality makes corporate training in Thailand a highly attractive choice.
+
+<div class="photo"><img src="/assets/Digital_banking_II/IMG_8518.jpeg" alt="A DCT Bangkok training room during a digital banking programme" loading="lazy" /></div>
 
 ### Focus on Digital Transformation, Finance & Insurance
 

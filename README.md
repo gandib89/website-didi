@@ -12,8 +12,8 @@ npm run preview  # preview the static build locally
 Pages: `/`, `/about`, `/programmes`, `/testimonials`, `/partners`, `/tours`, `/insights`, `/contact`, and `/404`.
 
 - Editable content lives in `src/content/` (`programmes/*.json`, `insights/*.md`, `testimonials.json`, `upcoming.json`, `partners.json`, `briefs.json`, and `site.json`), validated by `src/content/schemas.ts` and `src/content.config.ts`.
-- Page photos and the `assetUrl()` helper live in `src/lib/media.ts`, navigation in `src/lib/nav.ts`, and site settings loader in `src/lib/site.ts`.
-- Photos and logos are served from `public/assets/`. To add photos to a programme, put them there and list them under `photos` in its JSON file.
+- The `assetUrl()` photo path helper lives in `src/lib/media.ts`, navigation in `src/lib/nav.ts`, and site settings loader in `src/lib/site.ts`.
+- Photos and logos are served from `public/assets/`. To add photos to a programme, resize them to about 1600px wide, put them there and list them under `photos` in its JSON file.
 - The enquiry form sends to Formspree (`src/pages/contact.astro`).
 - Pushing to `main` builds and publishes the site to www.dctbangkok.com (`.github/workflows/deploy.yml`).
 

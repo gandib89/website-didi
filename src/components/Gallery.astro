@@ -1,0 +1,173 @@
+---
+import { assetUrl } from '../lib/media'
+import type { Programme } from '../content/schemas'
+
+interface Props {
+  programmes: Programme[]
+}
+
+const { programmes } = Astro.props
+
+const data = programmes.map((p) => ({
+  id: p.id,
+  title: p.title,
+  photos: p.photos.map((ph, i) => ({
+    src: assetUrl(ph),
+    alt: `${p.title}, photo ${i + 1}`,
+  })),
+}))
+---
+<dialog id="gallery-dialog" aria-labelledby="gal-title"></dialog>
+
+<script type="application/json" id="gallery-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+
+<script>
+  interface GalleryPhoto {
+    src: string
+    alt: string
+  }
+
+  interface GalleryProgramme {
+    id: string
+    title: string
+    photos: GalleryPhoto[]
+  }
+
+  const SVG_NS = 'http://www.w3.org/2000/svg'
+
+  const makeChevron = (d: string) => {
+    const svg = document.createElementNS(SVG_NS, 'svg')
+    svg.setAttribute('width', '20')
+    svg.setAttribute('height', '20')
+    svg.setAttribute('viewBox', '0 0 20 20')
+    svg.setAttribute('fill', 'none')
+    svg.setAttribute('stroke', 'currentColor')
+    svg.setAttribute('stroke-width', '1.6')
+    svg.setAttribute('aria-hidden', 'true')
+    const path = document.createElementNS(SVG_NS, 'path')
+    path.setAttribute('d', d)
+    svg.appendChild(path)
+    return svg
+  }
+
+  const initGallery = () => {
+    const dialog = document.getElementById('gallery-dialog') as HTMLDialogElement | null
+    const dataEl = document.getElementById('gallery-data')
+    if (!dialog || !dataEl) return
+
+    const programmes: GalleryProgramme[] = JSON.parse(dataEl.textContent || '[]')
+    const byId = new Map(programmes.map((p) => [p.id, p]))
+
+    const openProgramme = (id: string) => {
+      const p = byId.get(id)
+      if (!p) return
+
+      const gal = document.createElement('div')
+      gal.className = 'gal'
+
+      const top = document.createElement('div')
+      top.className = 'gal-top'
+
+      const heading = document.createElement('h3')
+      heading.id = 'gal-title'
+      heading.textContent = p.title
+
+      const closeBtn = document.createElement('button')
+      closeBtn.type = 'button'
+      closeBtn.className = 'icon-btn'
+      closeBtn.setAttribute('aria-label', 'Close photos')
+      closeBtn.textContent = '✕'
+      closeBtn.addEventListener('click', () => dialog.close())
+
+      top.append(heading, closeBtn)
+
+      const slider = document.createElement('div')
+      slider.className = 'photo-slider'
+
+      const track = document.createElement('div')
+      track.className = 'photo-track'
+      track.append(
+        ...p.photos.map((ph) => {
+          const img = document.createElement('img')
+          img.className = 'photo-slide'
+          img.loading = 'lazy'
+          img.src = ph.src
+          img.alt = ph.alt
+          return img
+        }),
+      )
+
+      const prev = document.createElement('button')
+      prev.type = 'button'
+      prev.className = 'slider-nav slider-prev'
+      prev.setAttribute('aria-label', 'Previous photo')
+      prev.style.display = 'none'
+      prev.appendChild(makeChevron('M12.5 4l-6 6 6 6'))
+
+      const next = document.createElement('button')
+      next.type = 'button'
+      next.className = 'slider-nav slider-next'
+      next.setAttribute('aria-label', 'Next photo')
+      if (p.photos.length < 2) next.style.display = 'none'
+      next.appendChild(makeChevron('M7.5 4l6 6-6 6'))
+
+      const check = () => {
+        if (p.photos.length < 2 || track.clientWidth === 0) return
+        const atStart = track.scrollLeft <= 1
+        const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1
+        prev.style.display = atStart ? 'none' : ''
+        next.style.display = atEnd ? 'none' : ''
+      }
+
+      const go = (dir: number) => {
+        track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' })
+      }
+
+      prev.addEventListener('click', () => go(-1))
+      next.addEventListener('click', () => go(1))
+      track.addEventListener('scroll', check, { passive: true })
+
+      slider.append(track)
+      if (p.photos.length > 1) slider.append(prev, next)
+
+      gal.append(top, slider)
+      dialog.replaceChildren(gal)
+
+      if (!dialog.open) dialog.showModal()
+      track.scrollTo({ left: 0, behavior: 'instant' as ScrollBehavior })
+      check()
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-open-gallery]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.openGallery
+        if (id) openProgramme(id)
+      })
+    })
+
+    window.addEventListener('resize', () => {
+      const track = dialog.querySelector<HTMLElement>('.photo-track')
+      const prev = dialog.querySelector<HTMLButtonElement>('.slider-prev')
+      const next = dialog.querySelector<HTMLButtonElement>('.slider-next')
+      if (!track || track.children.length < 2 || track.clientWidth === 0) return
+      const atStart = track.scrollLeft <= 1
+      const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1
+      if (prev) prev.style.display = atStart ? 'none' : ''
+      if (next) next.style.display = atEnd ? 'none' : ''
+    })
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close()
+    })
+
+    dialog.addEventListener('keydown', (e) => {
+      const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+      const track = dialog.querySelector<HTMLElement>('.photo-track')
+      if (!dir || !track) return
+      e.preventDefault()
+      track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' })
+    })
+  }
+
+  initGallery()
+</script>

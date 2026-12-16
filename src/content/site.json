@@ -94,9 +94,57 @@
       "description": "Learn from seasoned professionals with real-world experience—supported by modern infrastructure that inspires performance."
     }
   ],
+  "mosaic": [
+    {
+      "path": "Leadership_kumari/IMG_4727%202.jpeg",
+      "alt": "Leadership programme participants in a workshop"
+    },
+    {
+      "path": "Digital_banking_II/IMG_8477.jpeg",
+      "alt": "Digital banking session in progress"
+    },
+    {
+      "path": "AI_banking_siddhartha/IMG_5195.JPG",
+      "alt": "AI in banking programme group"
+    },
+    {
+      "path": "Infrastructure_Project_Financing/IMG_6240.jpeg",
+      "alt": "Infrastructure financing classroom session"
+    },
+    {
+      "path": "Digital_banking_sanima/IMG_9532.jpeg",
+      "alt": "Sanima Bank programme participants"
+    },
+    {
+      "path": "IMG_6432.jpeg",
+      "alt": "Digital transformation programme group photo"
+    },
+    {
+      "path": "Digital_mindset_corp_func/Image%2016.jpeg",
+      "alt": "Digital mindset workshop"
+    }
+  ],
   "tourFeatures": [
     "Cultural excursions & sightseeing",
     "Networking dinners & team-building events",
     "Optional leisure activities for a memorable experience"
+  ],
+  "tourPhotos": [
+    {
+      "path": "tours_new/tour2.jpeg",
+      "alt": "Tour Experience 2"
+    },
+    {
+      "path": "tours_new/tour3.jpeg",
+      "alt": "Tour Experience 3"
+    },
+    {
+      "path": "tours_new/tour4.jpeg",
+      "alt": "Tour Experience 4"
+    },
+    {
+      "path": "tours_new/tour5.jpeg",
+      "alt": "Tour Experience 5"
+    }
   ]
 }

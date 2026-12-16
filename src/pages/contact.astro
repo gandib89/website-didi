@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import PageHead from '../components/PageHead.astro'
-import { PHOTOS } from '../lib/media'
 import { getSiteSettings } from '../lib/site'
 
 const { contact } = await getSiteSettings()
@@ -11,7 +10,11 @@ const { contact } = await getSiteSettings()
     crumb="Contact Us"
     title="Let's Build Something Great Together"
     lede="Contact us to book your training experience"
-    photos={[PHOTOS.tableTalk, PHOTOS.trainer, PHOTOS.discussion]}
+    photos={[
+      ['Leadership_kumari/IMG_4773.jpeg', 'A leadership classroom session'],
+      ['Infrastructure_Project_Financing/f8497358-5d69-4d09-86f1-1bcf4c0926a9.JPG', 'Infrastructure financing programme group'],
+      ['Digital_banking_sanima/IMG_9425.jpeg', 'A digital banking session'],
+    ]}
   />
   <section aria-label="Contact Us">
     <div class="wrap split" style="align-items:start">

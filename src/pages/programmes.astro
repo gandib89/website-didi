@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import PageHead from '../components/PageHead.astro'
-import { PHOTOS } from '../lib/media'
+import Photo from '../components/Photo.astro'
 import PhotoSlider from '../components/PhotoSlider.astro'
 
 const allProgrammes = (await getCollection('programmes'))
@@ -16,7 +16,11 @@ const upcoming = (await getCollection('upcoming'))
   <PageHead
     crumb="Programs"
     title="Our Programs"
-    photos={[PHOTOS.discussion, PHOTOS.opening, PHOTOS.flipchart]}
+    photos={[
+      ['AI_banking_siddhartha/IMG_4623.jpeg', 'A participant working through an exercise on a laptop'],
+      ['Digital_banking_sanima/IMG_9644%202.jpeg', 'Sanima Bank programme participants together'],
+      ['Digital_banking_II/IMG_8579.jpeg', 'A digital banking classroom session'],
+    ]}
   />
 
   <section aria-label="Our Programs">
@@ -29,8 +33,8 @@ const upcoming = (await getCollection('upcoming'))
 
       <div role="tabpanel" id="prog-panel-0" aria-labelledby="prog-tab-0">
         {allProgrammes.map((p) => (
-          <div class:list={["lead-prog", { "no-photo": p.photos.length === 0 }]}>
-            {p.photos.length > 0 && <PhotoSlider images={p.photos.map((ph, i) => [ph, `${p.title}, photo ${i + 1}`])} />}
+          <div class="lead-prog">
+            <PhotoSlider images={p.photos.map((ph, i) => [ph, `${p.title}, photo ${i + 1}`])} />
             <div class="prog-text">
               <div class="prog-body" id={`prog-body-${p.id}`}>
                 <h3>{p.title}</h3>
@@ -58,9 +62,12 @@ const upcoming = (await getCollection('upcoming'))
   </section>
 
   <section class="about" aria-labelledby="format-h">
-    <div class="wrap">
-      <h2 id="format-h">Delivery Format</h2>
-      <p class="lede">On-site in Thailand, with the option to include curated short tours for cultural immersion, global exposure, and enhanced team bonding.</p>
+    <div class="wrap split">
+      <div>
+        <h2 id="format-h">Delivery Format</h2>
+        <p class="lede">On-site in Thailand, with the option to include curated short tours for cultural immersion, global exposure, and enhanced team bonding.</p>
+      </div>
+      <div class="photo" style="aspect-ratio:4/3"><Photo path="Infrastructure_Project_Financing/IMG_6473.jpeg" alt="Programme group during an institutional visit in Thailand" /></div>
     </div>
   </section>
 </BaseLayout>

@@ -1,6 +1,7 @@
 {
   "id": "mind",
   "order": 5,
+  "featuredOnHome": true,
   "title": "Digital Mindset in Corporate Functions.",
   "paras": [
     "Corporate Consulting and Training (DCT Bangkok), in strategic collaboration with Samriddhi Law P. Ltd., successfully delivered the Digital Mindset in Corporate Functions training program in Kathmandu, Nepal.",
@@ -9,5 +10,13 @@
     "The training was structured across five core modules, covering digital mindset foundations, emerging digital trends, agile and innovative thinking, leading change within organizations, and translating mindset shifts into practical action. Through case based discussions, group exercises, and reflection driven activities, participants developed actionable frameworks to support digital initiatives and drive organizational impact.",
     "This program reflects DCT's continued commitment to delivering practical, execution focused learning experiences that enable professionals to move beyond traditional support roles and become active contributors to transformation within their organizations.",
     "DCT Bangkok extends its sincere appreciation to all participating organizations for their trust and engagement, and looks forward to continuing to support capability building initiatives across Nepal and the wider region."
+  ],
+  "cover": "Digital_mindset_corp_func/Image%202.jpeg",
+  "photos": [
+    "Digital_mindset_corp_func/Image%202.jpeg",
+    "Digital_mindset_corp_func/Image%2016.jpeg",
+    "Digital_mindset_corp_func/Image%2012.jpeg",
+    "Digital_mindset_corp_func/Image%2013.jpeg",
+    "Digital_mindset_corp_func/Image%206.jpeg"
   ]
 }
