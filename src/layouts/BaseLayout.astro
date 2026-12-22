@@ -2,14 +2,7 @@
 import '../styles.css'
 import { getSiteSettings } from '../lib/site'
 import Nav from '../components/Nav.astro'
-import CloseBand from '../components/CloseBand.astro'
 import Footer from '../components/Footer.astro'
-
-interface Props {
-  showCloseBand?: boolean
-}
-
-const { showCloseBand = true } = Astro.props
 
 const { siteTitle } = await getSiteSettings()
 ---
@@ -37,7 +30,6 @@ const { siteTitle } = await getSiteSettings()
   <Nav />
   <main id="main">
     <slot />
-    {showCloseBand && <CloseBand />}
   </main>
   <Footer />
 </body>

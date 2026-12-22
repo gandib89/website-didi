@@ -1,5 +1,5 @@
 :root{
-  /* two anchors: teal opens the page (hero, buttons), cobalt closes it (band, deep cobalt footer) */
+  /* two anchors: teal opens the page (hero, buttons), cobalt closes it (footer) */
   --ink:#1c2a33; --bg:#e2e6e8; --surface:#d5dadd; --raised:#eaedef; --line:#c3cacd;
   --muted:#4b5961; --accent:#17454a; --accent-2:#2f7a80; --dark:#0f2160; --on-dark:#e3e8eb; --on-dark-muted:#a3b0ba;
   --r:14px; --r-sm:8px;
@@ -7,7 +7,7 @@
   --wrap:1200px; --gut:clamp(16px,4vw,40px);
   --ease:cubic-bezier(.22,1,.36,1); --ease-in-out:cubic-bezier(.77,0,.175,1);
   /* colour slots: each section's ground, so a palette can travel down the page */
-  --hero-bg:var(--bg); --mid-bg:var(--surface); --band-bg:#2457e6; --foot-bg:var(--dark); --link:#1d55c4;
+  --hero-bg:var(--bg); --mid-bg:var(--surface); --foot-bg:#1647d6; --link:#1d55c4;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -29,11 +29,9 @@ section{padding-block:clamp(72px,10vw,128px)}
 
 /* buttons */
 .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:500 var(--text-sm)/1 inherit;text-decoration:none;border:0;cursor:pointer;background:var(--accent);color:#fff;transition:transform .16s var(--ease),background-color .18s var(--ease)}
-.btn.light{background:var(--raised);color:var(--ink)}
 /* hover motion only where a real pointer hovers: touch taps would leave it stuck */
 @media (hover:hover) and (pointer:fine){
   .btn:hover{transform:translateY(-1px);background:var(--ink)}
-  .btn.light:hover{background:var(--surface)}
   .prog:hover{transform:translateY(-2px)}
   .photo:hover img{transform:scale(1.025)}
 }
@@ -209,13 +207,6 @@ dialog[open]::backdrop{opacity:1;transition-duration:.2s}
 .blog .grid3{grid-template-columns:repeat(4,1fr)}
 .blog .feat h3{padding-top:20px;border-top:2px solid var(--ink)}
 
-/* close band (Dithered wave) */
-.close{position:relative;background:var(--band-bg);color:var(--on-dark);text-align:center;padding-top:clamp(160px,18vw,220px);overflow:hidden}
-.close canvas{position:absolute;inset:0 0 auto;width:100%;height:clamp(140px,16vw,200px)}
-.close h2{margin-inline:auto;max-width:18ch}
-.close p{margin:16px auto 0;color:var(--on-dark)}
-.close .btn{margin-top:28px}
-
 /* contact */
 .contact-list{list-style:none;padding:0;margin-top:32px;display:grid;gap:0}
 .contact-list li{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:120px 1fr;gap:16px;font-size:var(--text-sm)}
@@ -233,15 +224,22 @@ dialog[open]::backdrop{opacity:1;transition-duration:.2s}
 .form .btn{justify-self:start}
 .form-status{grid-column:1/-1;font-size:var(--text-sm);color:var(--muted)}
 
-/* footer (Footer with glow) */
-footer{position:relative;background:var(--foot-bg);color:var(--on-dark-muted);padding:72px 0 40px;overflow:hidden;isolation:isolate}
-.f-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
-.f-top h3{color:var(--on-dark);font-size:var(--text-sm);font-weight:500;margin-bottom:14px}
-.f-top ul{list-style:none;padding:0;display:grid;gap:4px;font-size:var(--text-sm)}
-.f-top ul a{text-decoration:none;display:inline-flex;min-height:32px;align-items:center;transition:color .15s var(--ease)}
-.f-top ul a:hover{color:var(--on-dark)}
-.f-top p{font-size:var(--text-sm);margin-top:14px;max-width:34ch}
-.f-bot{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:var(--text-sm)}
+/* footer: one blue area on every page; Footer.astro draws the wave of squares it rises from */
+/* the gradient is what shows without JavaScript; the script swaps it for the colour of the section above */
+footer{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:linear-gradient(transparent,#2260ff 320px,var(--foot-bg) 519px)}
+footer::before{content:"";position:absolute;z-index:-1;inset:505px 0 0;background:var(--foot-bg)}
+footer canvas{position:absolute;z-index:-1;inset:0 0 auto;width:100%;height:520px}
+footer :focus-visible{outline-color:#fff}
+.f-cta{padding:348px 20px 80px;text-align:center}
+.f-cta h2{margin-inline:auto;max-width:18ch;font-size:clamp(2rem,4vw,3.5rem);text-wrap:balance}
+.f-cta p{margin:18px auto 0}
+.f-cta .btn{margin-top:30px;min-height:48px;padding:0 26px;font-size:1rem;background:linear-gradient(#34434d,var(--ink));box-shadow:0 1px 2px rgba(6,16,60,.4),0 8px 20px rgba(6,16,60,.22)}
+.f-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding-top:32px;border-top:1px solid rgba(255,255,255,.24);font-size:var(--text-sm);font-weight:500}
+.f-top .brand{color:#fff;align-items:flex-start;line-height:1.3;max-width:17em;white-space:normal}
+.f-top ul{list-style:none;padding:0;display:grid;gap:4px;align-content:start}
+.f-top ul a{text-decoration:none;display:inline-flex;min-height:32px;align-items:center}
+.f-top ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.f-bot{max-width:none;padding-block:56px 40px;font-size:.875rem;color:#dbe5ff}
 
 @media (max-width:940px){
   .grid3,.prog-grid,.up-grid,.blog .grid3{grid-template-columns:1fr 1fr}
@@ -252,10 +250,9 @@ footer{position:relative;background:var(--foot-bg);color:var(--on-dark-muted);pa
   .ch-pics{grid-template-columns:1fr 1fr}.ch-pics .photo+.photo{aspect-ratio:4/3}
   .ch-long .ch-quotes{grid-template-columns:1fr 1fr}
   .p-grid{grid-template-columns:1fr 1fr}.partner,.partner:nth-child(4),.partner:nth-child(5){grid-column:span 1}
-  /* the long company name gets its own row and wraps, or it pushes the links off a phone screen */
+  /* the long company name gets its own row, or it pushes the links off a phone screen */
   .f-top{grid-template-columns:repeat(2,minmax(0,1fr))}
   .f-top>:first-child{grid-column:1/-1}
-  .f-top .brand{white-space:normal}
 }
 @media (max-width:600px){
   .grid3,.prog-grid,.up-grid,.blog .grid3,.p-grid,.form,.ch-quotes,.ch-long .ch-quotes,.ch-long .ch-pics{grid-template-columns:1fr}
@@ -284,7 +281,7 @@ footer{position:relative;background:var(--foot-bg);color:var(--on-dark-muted);pa
 .article h2:first-child{margin-top:0}
 .article p{margin-top:14px;color:var(--muted)}
 .article .photo{margin:40px 0;aspect-ratio:16/9}
-.nf{min-height:60vh;display:grid;place-items:center;text-align:center}
+.nf{border-bottom:0;min-height:60vh;display:grid;place-items:center;text-align:center}
 .nf h2{margin-inline:auto}
 
 /* homepage hero: centred headline over a stage of three photos rising from the bottom edge */

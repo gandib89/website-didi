@@ -2,9 +2,15 @@
 import { NAV } from '../lib/nav'
 import { getSiteSettings } from '../lib/site'
 
-const { brand, brandIcon, contact } = await getSiteSettings()
+const { brand, brandIcon, contact, cta } = await getSiteSettings()
 ---
 <footer>
+  <canvas data-dither-wave aria-hidden="true"></canvas>
+  <div class="f-cta">
+    <h2>Let's Build Something Great Together</h2>
+    <p>Contact us to book your training experience</p>
+    <a class="btn" href="/contact">{cta}</a>
+  </div>
   <div class="wrap">
     <div class="f-top">
       <div>
@@ -14,6 +20,98 @@ const { brand, brandIcon, contact } = await getSiteSettings()
       <ul>{NAV.slice(4).map((n) => <li><a href={n.to}>{n.label}</a></li>)}</ul>
       <ul><li><a href={contact.linkedin}>LinkedIn</a></li><li><a href={contact.facebook}>Facebook</a></li><li><a href={`mailto:${contact.email}`}>Email</a></li></ul>
     </div>
-    <div class="f-bot"><span>© 2025 Dee Corporate Training &amp; Consulting. All rights reserved. | Global Training Experience with Thailand Delivery</span></div>
+    <p class="f-bot">© 2025 Dee Corporate Training &amp; Consulting. All rights reserved. | Global Training Experience with Thailand Delivery</p>
   </div>
 </footer>
+
+<script>
+  const c = document.querySelector<HTMLCanvasElement>('[data-dither-wave]')
+  const x = c?.getContext('2d')
+  if (c && x) {
+    // the ground behind the squares takes the colour of the page's last section, so the wave rises out of it
+    const last = [...document.querySelectorAll('main section')].pop()
+    const seen = last ? getComputedStyle(last).backgroundColor : ''
+    c.parentElement!.style.background =
+      seen && seen !== 'rgba(0, 0, 0, 0)' ? seen : getComputedStyle(document.body).backgroundColor
+
+    const S = 5
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    let w = 0, h = 0, t = 0, raf = 0, drawn = 0, visible = false
+    let grad: CanvasGradient
+
+    // one fixed random value per square, so squares come and go with the wave instead of flickering
+    const rnd = (a: number, b: number) => {
+      const n = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453
+      return n - Math.floor(n)
+    }
+
+    const draw = () => {
+      x.clearRect(0, 0, w, h)
+      x.fillStyle = grad
+      const amp = Math.min(1, w / 900) // flatter on phones, so the heading always sits on solid blue
+      const crest = 0.47 + 0.04 * Math.sin(t * 0.6)
+      const fade = 0.42 * h
+      for (let i = 0; i * S < w; i++) {
+        const u = (i * S) / w
+        const d = u - crest
+        const curve = d < 0 ? 0.35 * (d / crest) ** 2 : 0.15 * (d / (1 - crest)) ** 2
+        const edge = h * (0.15 + amp * (curve + 0.022 * Math.sin(u * 9 + t) + 0.014 * Math.sin(u * 17 - t * 1.4)))
+        for (let j = 0; j * S < h; j++) {
+          // depth into the wave: below 0 is loose scatter, 1 and over is solid
+          const p = (j * S - edge) / fade
+          if (p >= 1) {
+            x.globalAlpha = 1
+            x.fillRect(i * S, j * S, S + 0.5, h - j * S)
+            break
+          }
+          if (p < -0.3) continue
+          const depth = Math.max(0, p)
+          const r = rnd(i, j)
+          const keep = Math.min(1, (p + 0.3) / 0.7) ** 1.6
+          if (r > keep) continue
+          const full = S - 1.7 * (1 - depth)
+          const s = p < 0.4 ? full * (0.35 + 0.65 * Math.min(1, (keep - r) * 2 + depth)) : full
+          x.globalAlpha = Math.min(1, 0.4 + 0.8 * depth)
+          x.fillRect(i * S + (S - s) / 2, j * S + (S - s) / 2, s, s)
+        }
+      }
+      x.globalAlpha = 1
+    }
+
+    const size = () => {
+      const r = Math.min(2, devicePixelRatio || 1)
+      w = c.clientWidth
+      h = c.clientHeight
+      c.width = w * r
+      c.height = h * r
+      x.setTransform(r, 0, 0, r, 0, 0)
+      grad = x.createLinearGradient(0, 0, 0, h)
+      grad.addColorStop(0, '#3f78ff')
+      grad.addColorStop(0.55, '#2260ff')
+      grad.addColorStop(1, '#1647d6') // same as --foot-bg
+      draw()
+    }
+
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop)
+      if (now - drawn < 33) return
+      drawn = now
+      t += 0.016
+      draw()
+    }
+
+    // moves only while on screen, and never with reduced motion
+    const sync = () => {
+      cancelAnimationFrame(raf)
+      if (visible && !reduce.matches) raf = requestAnimationFrame(loop)
+    }
+
+    size()
+    window.addEventListener('resize', size)
+    reduce.addEventListener('change', sync)
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      sync()
+    }).observe(c)
+  }
+</script>
