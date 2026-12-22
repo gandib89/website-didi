@@ -144,15 +144,21 @@ dialog[open]::backdrop{opacity:1;transition-duration:.2s}
 .icon-btn:hover{background:rgba(255,255,255,.16)}
 .icon-btn:active{transform:scale(.95)}
 
-/* photo moment */
-.wall{background:var(--bg)}
-.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(140px,16vw,220px);gap:12px;margin-top:48px}
-.mosaic .photo{background:var(--surface)}
-.mosaic .photo:nth-child(1){grid-column:span 2;grid-row:span 2}
-.mosaic .photo:nth-child(6){grid-column:span 2}
-.mosaic .photo{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.mosaic.in .photo{opacity:1;transform:none}
-.mosaic.in .photo:nth-child(2){transition-delay:.06s}.mosaic.in .photo:nth-child(3){transition-delay:.12s}.mosaic.in .photo:nth-child(4){transition-delay:.18s}.mosaic.in .photo:nth-child(5){transition-delay:.24s}.mosaic.in .photo:nth-child(6){transition-delay:.3s}.mosaic.in .photo:nth-child(7){transition-delay:.36s}
+/* homepage quote: a participant's words beside a photo; the photo comes first on phones */
+.voice .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 64px}
+.voice .photo{order:1;height:560px}
+.voice .photo img{object-position:50% 40%}
+.voice figure{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.voice blockquote{font-size:var(--text-heading);font-weight:600;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+.voice b,.voice span,.voice small{display:block}
+.voice b{font-weight:600}
+.voice span,.voice small{color:var(--muted)}
+.voice small{margin:10px 0 8px;font-size:var(--text-sm)}
+.voice .link{display:inline-block;padding:10px 0;background-origin:content-box}
+@media (max-width:799px){
+  .voice .wrap{grid-template-columns:minmax(0,1fr)}
+  .voice .photo{order:0;height:auto;aspect-ratio:4/3}
+}
 
 /* testimonials: one chapter per programme (two photos beside its feedback, or between rows for longer chapters) */
 .ch-where{color:var(--accent);font-size:var(--text-sm);font-weight:500;margin-bottom:12px}
@@ -246,9 +252,10 @@ footer{position:relative;background:var(--foot-bg);color:var(--on-dark-muted);pa
   .ch-pics{grid-template-columns:1fr 1fr}.ch-pics .photo+.photo{aspect-ratio:4/3}
   .ch-long .ch-quotes{grid-template-columns:1fr 1fr}
   .p-grid{grid-template-columns:1fr 1fr}.partner,.partner:nth-child(4),.partner:nth-child(5){grid-column:span 1}
-  .f-top{grid-template-columns:1fr 1fr}
-  .mosaic{grid-template-columns:repeat(2,1fr)}
-  .mosaic .photo:nth-child(6){grid-column:span 1}
+  /* the long company name gets its own row and wraps, or it pushes the links off a phone screen */
+  .f-top{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f-top>:first-child{grid-column:1/-1}
+  .f-top .brand{white-space:normal}
 }
 @media (max-width:600px){
   .grid3,.prog-grid,.up-grid,.blog .grid3,.p-grid,.form,.ch-quotes,.ch-long .ch-quotes,.ch-long .ch-pics{grid-template-columns:1fr}
@@ -261,8 +268,8 @@ footer{position:relative;background:var(--foot-bg);color:var(--on-dark-muted);pa
 /* reduced motion: drop movement, keep fades and colour changes */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
-  .btn,.icon-btn,.menu-btn,.prog,.photo img,.seg-pill,.seg button,.mosaic .photo{transition-property:opacity,background-color,color!important}
-  .btn:hover,.btn:active,.icon-btn:active,.menu-btn:active,.prog:hover,.prog:active,.seg button:active,.photo:hover img,.mosaic .photo,dialog,.nav ul{transform:none!important}
+  .btn,.icon-btn,.menu-btn,.prog,.photo img,.seg-pill,.seg button{transition-property:opacity,background-color,color!important}
+  .btn:hover,.btn:active,.icon-btn:active,.menu-btn:active,.prog:hover,.prog:active,.seg button:active,.photo:hover img,dialog,.nav ul{transform:none!important}
 }
 
 /* multipage additions */

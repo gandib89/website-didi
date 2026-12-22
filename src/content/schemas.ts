@@ -98,7 +98,6 @@ export const siteSettingsSchema = z.object({
   }),
   logoGroups: z.array(logoGroupSchema).min(1),
   highlights: z.array(highlightSchema).min(1),
-  mosaic: z.array(photoItemSchema).min(1),
   tourFeatures: z.array(z.string().min(1)).min(1),
   tourPhotos: z.array(photoItemSchema).min(1),
 })

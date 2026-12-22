@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import LotusPreloader from '../components/LotusPreloader.astro'
 import Photo from '../components/Photo.astro'
-import Mosaic from '../components/Mosaic.astro'
 import Gallery from '../components/Gallery.astro'
 import { navLabel } from '../lib/nav'
 import { getSiteSettings } from '../lib/site'
@@ -12,7 +11,7 @@ const allProgrammes = (await getCollection('programmes'))
   .map((p) => p.data)
   .sort((a, b) => a.order - b.order)
 const HOME_PROGRAMMES = allProgrammes.filter((p) => p.featuredOnHome)
-const { logoGroups, highlights, mosaic } = await getSiteSettings()
+const { logoGroups, highlights } = await getSiteSettings()
 ---
 <BaseLayout>
   <script is:inline slot="head">
@@ -70,6 +69,21 @@ const { logoGroups, highlights, mosaic } = await getSiteSettings()
     </div>
   </section>
 
+  <section class="voice" aria-label="From a participant">
+    <div class="wrap">
+      <div class="photo"><Photo path="Digital_mindset_corp_func/Image%2013.jpeg" alt="A trainer speaking to round tables of participants at the Digital Mindset workshop in Kathmandu" /></div>
+      <figure>
+        <blockquote>“The Agile Framework is something I intend to implement in my work.”</blockquote>
+        <figcaption>
+          <b>Govinda Aryal</b>
+          <span>Officer, Machhapuchchhre Bank Limited</span>
+          <small>Photo: Digital Mindset workshop, Kathmandu</small>
+          <a class="link" href="/testimonials">Read all testimonials</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="about" aria-labelledby="recent-h">
     <div class="wrap">
       <div class="more">
@@ -84,12 +98,6 @@ const { logoGroups, highlights, mosaic } = await getSiteSettings()
           </button>
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="wall" aria-label="Photos">
-    <div class="wrap">
-      <Mosaic photos={mosaic.map((m) => [m.path, m.alt] as [string, string])} />
     </div>
   </section>
 
