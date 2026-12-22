@@ -27,8 +27,8 @@
     pointer-events: none;
     opacity: 0;
     transition:
-      opacity 0.34s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
-      display 0.34s;
+      opacity 0.25s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+      display 0.25s;
     /* Separate declaration per Modern Web Guidance so older browsers still run opacity transition */
     transition-behavior: allow-discrete;
   }
@@ -64,7 +64,7 @@
     display: grid;
     justify-items: center;
     gap: 16px;
-    transition: transform 0.34s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+    transition: transform 0.25s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
   }
 
   html[data-lotus-preloader='dissolving'] .lotus-preloader__inner,
@@ -133,23 +133,23 @@
   /* Opt in to motion only when user has no reduced-motion preference */
   @media (prefers-reduced-motion: no-preference) {
     html[data-lotus-preloader='active'] .lotus-preloader__core {
-      animation: lotus-core-bloom 0.85s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+      animation: lotus-core-bloom 0.6s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
     }
 
     html[data-lotus-preloader='active'] .lotus-preloader__center {
-      animation: lotus-center-bloom 0.82s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+      animation: lotus-center-bloom 0.6s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
     }
 
     html[data-lotus-preloader='active'] .lotus-preloader__left {
-      animation: lotus-left-bloom 0.9s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.08s both;
+      animation: lotus-left-bloom 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.06s both;
     }
 
     html[data-lotus-preloader='active'] .lotus-preloader__right {
-      animation: lotus-right-bloom 0.9s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.08s both;
+      animation: lotus-right-bloom 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.06s both;
     }
 
     html[data-lotus-preloader='active'] .lotus-preloader__wordmark {
-      animation: lotus-mark-reveal 0.6s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.24s both;
+      animation: lotus-mark-reveal 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)) 0.15s both;
     }
 
     /* Hold hero [data-enter] entrance while preloader blooms; unpauses in sync as dissolve begins */
@@ -161,7 +161,7 @@
   @keyframes lotus-core-bloom {
     from {
       opacity: 0;
-      transform: scale(0.55);
+      transform: scale(0.85);
     }
     to {
       opacity: 1;
@@ -172,7 +172,7 @@
   @keyframes lotus-center-bloom {
     from {
       opacity: 0;
-      transform: translate3d(0, 8px, 0) scale(0.84);
+      transform: translate3d(0, 8px, 0) scale(0.92);
     }
     to {
       opacity: 1;
@@ -183,7 +183,7 @@
   @keyframes lotus-left-bloom {
     from {
       opacity: 0;
-      transform: rotate(32deg) scale(0.72);
+      transform: rotate(32deg) scale(0.88);
     }
     to {
       opacity: 1;
@@ -194,7 +194,7 @@
   @keyframes lotus-right-bloom {
     from {
       opacity: 0;
-      transform: scaleX(-1) rotate(32deg) scale(0.72);
+      transform: scaleX(-1) rotate(32deg) scale(0.88);
     }
     to {
       opacity: 1;
@@ -253,7 +253,7 @@
     const dismiss = async () => {
       if (!preloader.isConnected) return
 
-      // Switch to 'dissolving' so hero [data-enter] unpauses in sync with the 340ms fade
+      // Switch to 'dissolving' so hero [data-enter] unpauses in sync with the 250ms fade
       root.dataset.lotusPreloader = 'dissolving'
       window.dispatchEvent(new CustomEvent('dct:preloader-dissolve'))
 
@@ -279,8 +279,8 @@
       preloader.remove()
     }
 
-    // Crisp ~1.15s bloom (820-980ms petal unfold + brief settle, then 340ms fade into hero)
-    window.setTimeout(dismiss, 1020)
+    // about 1s in all: 710ms petal unfold, a brief settle, then the 250ms fade into the hero
+    window.setTimeout(dismiss, 760)
   } else if (preloader) {
     preloader.remove()
   }

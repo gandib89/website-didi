@@ -21,7 +21,7 @@ const current = norm(Astro.url.pathname)
     <a class="btn cta" href="/contact">{cta}</a>
     <button type="button" class="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Open menu">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <path d="M3 6h14M3 14h14" />
+        <path d="M3 6h14" /><path d="M3 14h14" />
       </svg>
     </button>
   </div>
@@ -30,7 +30,6 @@ const current = norm(Astro.url.pathname)
 <script>
   const header = document.querySelector<HTMLElement>('.nav')
   const btn = header?.querySelector<HTMLButtonElement>('.menu-btn')
-  const path = btn?.querySelector<SVGPathElement>('path')
 
   if (header && btn) {
     let open = false
@@ -39,7 +38,6 @@ const current = norm(Astro.url.pathname)
       header.classList.toggle('open', open)
       btn.setAttribute('aria-expanded', open ? 'true' : 'false')
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
-      path?.setAttribute('d', open ? 'M5 5l10 10M15 5L5 15' : 'M3 6h14M3 14h14')
       document.body.style.overflow = open ? 'hidden' : ''
     }
 

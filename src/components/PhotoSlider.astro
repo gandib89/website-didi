@@ -14,7 +14,7 @@ const total = images.length
   </div>
   {total > 1 && (
     <>
-      <button type="button" class="slider-nav slider-prev" aria-label="Previous photo" style="display:none">
+      <button type="button" class="slider-nav slider-prev" aria-label="Previous photo" disabled>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M12.5 4l-6 6 6 6" />
         </svg>
@@ -29,32 +29,12 @@ const total = images.length
 </div>
 
 <script>
-  const initPhotoSlider = (root: Element) => {
+  import { wireSlider } from '../lib/slider'
+
+  document.querySelectorAll('[data-photo-slider]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('.photo-track')
-    if (!track) return
     const prev = root.querySelector<HTMLButtonElement>('.slider-prev')
     const next = root.querySelector<HTMLButtonElement>('.slider-next')
-    const total = track.children.length
-    if (total < 2) return
-
-    const check = () => {
-      if (track.clientWidth === 0) return
-      const atStart = track.scrollLeft <= 1
-      const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1
-      if (prev) prev.style.display = atStart ? 'none' : ''
-      if (next) next.style.display = atEnd ? 'none' : ''
-    }
-
-    const go = (dir: number) => {
-      track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' })
-    }
-
-    prev?.addEventListener('click', () => go(-1))
-    next?.addEventListener('click', () => go(1))
-    track.addEventListener('scroll', check, { passive: true })
-    window.addEventListener('resize', check)
-    check()
-  }
-
-  document.querySelectorAll('[data-photo-slider]').forEach(initPhotoSlider)
+    if (track && prev && next) wireSlider(track, prev, next)
+  })
 </script>

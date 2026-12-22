@@ -95,8 +95,9 @@ const { brand, brandIcon, contact, cta } = await getSiteSettings()
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop)
       if (now - drawn < 33) return
+      // by the clock, so the wave keeps its pace on any refresh rate
+      t += Math.min(now - drawn, 100) * 0.00048
       drawn = now
-      t += 0.016
       draw()
     }
 

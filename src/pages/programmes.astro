@@ -93,7 +93,8 @@ const upcoming = (await getCollection('upcoming'))
       }
     }
 
-    const select = (next: number) => {
+    const select = (next: number, animate: boolean) => {
+      if (next === current) return
       current = next
       tabs.forEach((t, i) => {
         const active = i === current
@@ -102,32 +103,44 @@ const upcoming = (await getCollection('upcoming'))
         const panelId = t.getAttribute('aria-controls')
         const panel = panelId ? document.getElementById(panelId) : null
         if (panel) panel.hidden = !active
+        if (panel && active && animate) panel.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease' })
       })
-      place(true)
+      place(animate)
     }
 
     tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(i))
+      tab.addEventListener('click', (e) => select(i, e.detail > 0)) // detail 0: pressed with a key
       tab.addEventListener('keydown', (e) => {
         const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
         if (!d) return
         const next = (i + d + tabs.length) % tabs.length
         tabs[next]?.focus()
-        select(next)
+        select(next, false)
       })
     })
 
     place(false)
-    const ro = new ResizeObserver(() => place(true))
+    const ro = new ResizeObserver(() => place(false))
     ro.observe(seg)
   })
 
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   document.querySelectorAll<HTMLButtonElement>('[data-toggle-more]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('aria-controls')
       const body = targetId ? document.getElementById(targetId) : null
       if (!body) return
+      // measured mid-animation too, so a second click turns back from where the text is now
+      const from = `${body.offsetHeight}px`
+      body.getAnimations().forEach((a) => a.cancel())
       const open = body.classList.toggle('open')
+      const to = `${body.offsetHeight}px`
+      if (!reduce.matches) {
+        body.animate(
+          { minHeight: [from, to], maxHeight: [from, to] },
+          { duration: open ? 250 : 200, easing: 'cubic-bezier(.22,1,.36,1)' },
+        )
+      }
       btn.setAttribute('aria-expanded', String(open))
       btn.textContent = open ? 'See less' : 'See more'
     })

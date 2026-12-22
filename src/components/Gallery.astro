@@ -22,6 +22,8 @@ const data = programmes.map((p) => ({
 <script type="application/json" id="gallery-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
 
 <script>
+  import { wireSlider } from '../lib/slider'
+
   interface GalleryPhoto {
     src: string
     alt: string
@@ -57,6 +59,7 @@ const data = programmes.map((p) => ({
 
     const programmes: GalleryProgramme[] = JSON.parse(dataEl.textContent || '[]')
     const byId = new Map(programmes.map((p) => [p.id, p]))
+    let go: ReturnType<typeof wireSlider> | undefined
 
     const openProgramme = (id: string) => {
       const p = byId.get(id)
@@ -101,31 +104,14 @@ const data = programmes.map((p) => ({
       prev.type = 'button'
       prev.className = 'slider-nav slider-prev'
       prev.setAttribute('aria-label', 'Previous photo')
-      prev.style.display = 'none'
+      prev.disabled = true
       prev.appendChild(makeChevron('M12.5 4l-6 6 6 6'))
 
       const next = document.createElement('button')
       next.type = 'button'
       next.className = 'slider-nav slider-next'
       next.setAttribute('aria-label', 'Next photo')
-      if (p.photos.length < 2) next.style.display = 'none'
       next.appendChild(makeChevron('M7.5 4l6 6-6 6'))
-
-      const check = () => {
-        if (p.photos.length < 2 || track.clientWidth === 0) return
-        const atStart = track.scrollLeft <= 1
-        const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1
-        prev.style.display = atStart ? 'none' : ''
-        next.style.display = atEnd ? 'none' : ''
-      }
-
-      const go = (dir: number) => {
-        track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' })
-      }
-
-      prev.addEventListener('click', () => go(-1))
-      next.addEventListener('click', () => go(1))
-      track.addEventListener('scroll', check, { passive: true })
 
       slider.append(track)
       if (p.photos.length > 1) slider.append(prev, next)
@@ -134,8 +120,8 @@ const data = programmes.map((p) => ({
       dialog.replaceChildren(gal)
 
       if (!dialog.open) dialog.showModal()
-      track.scrollTo({ left: 0, behavior: 'instant' as ScrollBehavior })
-      check()
+      track.scrollTo({ left: 0, behavior: 'instant' })
+      go = p.photos.length > 1 ? wireSlider(track, prev, next) : undefined
     }
 
     document.querySelectorAll<HTMLElement>('[data-open-gallery]').forEach((btn) => {
@@ -145,27 +131,15 @@ const data = programmes.map((p) => ({
       })
     })
 
-    window.addEventListener('resize', () => {
-      const track = dialog.querySelector<HTMLElement>('.photo-track')
-      const prev = dialog.querySelector<HTMLButtonElement>('.slider-prev')
-      const next = dialog.querySelector<HTMLButtonElement>('.slider-next')
-      if (!track || track.children.length < 2 || track.clientWidth === 0) return
-      const atStart = track.scrollLeft <= 1
-      const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1
-      if (prev) prev.style.display = atStart ? 'none' : ''
-      if (next) next.style.display = atEnd ? 'none' : ''
-    })
-
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close()
     })
 
     dialog.addEventListener('keydown', (e) => {
       const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-      const track = dialog.querySelector<HTMLElement>('.photo-track')
-      if (!dir || !track) return
+      if (!dir || !go) return
       e.preventDefault()
-      track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' })
+      go(dir, 'instant') // keys flick through photos: no animation to wait for
     })
   }
 
